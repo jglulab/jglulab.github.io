@@ -5,7 +5,7 @@
   "title": "学术论文录用",
   "description": "团队论文“Robust Underwater SLAM using Sonar and Visual Data”被 ICRA 2024 正式录用。",
   "draft": false,
-  "image": "/assets/legacy/images/team_photo.jpg",
+  "image": "/assets/legacy/images/lab_logo_img.png",
   "sourceRefs": [
     "data/zh/news.json:1"
   ],

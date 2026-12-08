@@ -27,7 +27,8 @@
     }
   ],
   "media": {
-    "images/team_photo.jpg": "/assets/legacy/images/team_photo.jpg",
+    "posters/auto_sweeper.png": "/assets/legacy/images/auto_sweeper.png",
+    "images/lab_logo_img.png": "/assets/legacy/images/lab_logo_img.png",
     "images/map3D.jpeg": "/assets/legacy/images/map3D.jpeg",
     "images/map-2D.jpeg": "/assets/legacy/images/map-2D.jpeg",
     "images/team/卢俊国.jpg": "/assets/legacy/images/team/卢俊国.jpg",
