@@ -1,39 +1,16 @@
-# AGENTS.md
+# 实验室网站与素材维护约定
 
-## 大文件存放约定
+## 独立素材库
 
-大文件（大视频、大图片等）一律放腾讯云 COS，页面用外链引用，**不要提交到 Git、不要推送到 GitHub**。
+- 网站仓库为 `jglulab/jglulab.github.io`，本地路径为 `/home/xxs/jglu_Lab_Web/jglulab`。
+- 实验室图片、合照、头像、项目封面和海报统一在独立仓库 `jglulab/asset` 的 `main` 分支维护。本地目录 `/home/xxs/jglu_Lab_Web/asset` 与网站仓库平级。新增素材按中文目录归类，科研项目按项目名称建立子目录，论文成果按年份和论文归档。
+- 素材通过独立 GitHub Pages 地址 `https://jglulab.github.io/asset/` 发布。网站的 `/assets/` 是各版本原有的样式、脚本和本地资源目录。保留原始图片供离线预览和加载失败时使用。
+- 同路径换图时，在素材仓库替换文件并推送。新增或移动图片时，维护素材仓库的 `manifest.json`，键为网站原始相对路径，值为素材仓库中的相对路径。新增内容还须在对应版本的数据或页面中引用，并提供本地回退图。仅放入文件不会自动创建页面、人员或论文。
+- 五个版本在组织域名加载 `/asset/shared.js`，按清单识别静态和动态图片及视频封面。共享图片预加载成功后再切换，失败时使用原地址。各版本的文字数据、字体、样式和构建配置继续由网站仓库维护。部署前验证本地预览、共享加载、断链回退及中英文页面。
+- 不再使用腾讯云 COS。视频和单张达到 5 MiB 的原图仅在本地归类保管，不提交到 Git 或推送至 GitHub。公开发布大文件的方式由用户另行指定。
 
-### 判定标准
+## AGENTS.md 跨分支同步
 
-- 视频：一律放 COS
-- 图片：单个文件 **≥ 5 MB** 放 COS；logo、小图标、封面 poster、团队头像等小图继续放仓库
+每次修改 AGENTS.md，必须在同一次任务中同步网站仓库的所有分支，包括 main、academic-template-mvas、mit-red-white-rebuild、sjtu-red-lab-redesign、spacelab-mvas 和后续新增分支，同时同步独立素材仓库的所有分支。先获取最新分支清单，保留各工作树未提交的修改，仅同步规则文件及对应日志，禁止为同步规则而合并不同网站版本。提交后逐分支核对 AGENTS.md 的 Git blob 哈希，确认内容一致。若遇权限限制或冲突，明确报告未同步分支及原因。
 
-### COS 信息
-
-- 存储桶：`ieeemvasl-1484396763`，地域 `ap-shanghai`
-- 访问前缀：`https://ieeemvasl-1484396763.cos.ap-shanghai.myqcloud.com/`
-- 权限：对象公有读
-- 引用方式：HTTPS 绝对地址，例如
-  `https://ieeemvasl-1484396763.cos.ap-shanghai.myqcloud.com/auto_sweeper.mp4`
-- 必须用 HTTPS，否则在 Makers 的 HTTPS 页面上会被判为混合内容
-- 不要用带签名的临时链接（会过期）
-
-### 新增大文件流程
-
-1. 上传到 COS（按类型放目录，如 `videos/`、`images/`）
-2. 设为公有读
-3. 页面里用 COS 绝对地址引用
-4. 不要 `git add` 大文件
-
-### 当前状态
-
-- 三个视频已迁到 COS：`auto_sweeper.mp4`、`bipedal_robot.mp4`、`marine_navigation.mp4`
-- `.gitignore` 已忽略 `videos/`
-- `videos/` 本地保留文件，仅作备份
-
-### 为什么
-
-- EdgeOne Makers 单文件上限 25 MB，GitHub 单文件上限 100 MiB
-- 大文件进仓库会拖慢 clone 和部署，也容易撞平台限制
-- 视频流量走 COS，不占用 Makers / GitHub Pages 的带宽额度
+每次修改都应在对应项目根目录 logs/codex_changes.md 追加日期、目的、文件、设计理由、验证结果和未验证项。
