@@ -26,6 +26,7 @@ Seeing, understanding, and acting in the physical world.
 <div markdown="0" class="banner-frame">
 <img src="{{ '/assets/legacy/images/team_photo.jpg' | relative_url }}" class="" alt="" loading="lazy">
 </div>
+<script defer src="{{ '/assets/js/challenge-cup.js' | relative_url }}"></script>
 
 ## Selected publications
 

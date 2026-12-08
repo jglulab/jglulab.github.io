@@ -26,6 +26,7 @@ title: 首页
 <div markdown="0" class="banner-frame">
 <img src="{{ '/assets/legacy/images/team_photo.jpg' | relative_url }}" class="" alt="" loading="lazy">
 </div>
+<script defer src="{{ '/assets/js/challenge-cup.js' | relative_url }}"></script>
 
 ## 代表论文
 

@@ -241,3 +241,6 @@ AGENTS.md 从旧 COS 约定更新为独立仓库、清单映射与本地回退�
 ## 2026-12-08 发布新版 MIT
 - 修改 .github/workflows/deploy-pages.yml 和 scripts/assemble-pages.py，将 mit 独立装配到 /mit-new/，保留旧 /mit/ 和其余路径。五站改为六站，增加双语入口和子目录链接检查。
 - YAML 解析及 Python 编译通过，提交时线上发布尚未验证。
+
+## 2026-12-08 正式站首页展示挑战杯
+在 index.html、en/index.html 和 academic-site/_pages 的中英文首页接入 assets/js/challenge-cup.js，样式放在 assets/mvas.css，维护对应的 academic-site/assets 源文件。原单图横幅增强为五张挑战杯照片及原合照手动切换，先解码再显示，失败跳过。根据文件名选图，未使用开会记录，未验证画面内容。Chrome 本地验证 1440px 中文及 390px 英文各 6 张、前进、回环、后退，页面横向溢出均为 0。线上待验收。
