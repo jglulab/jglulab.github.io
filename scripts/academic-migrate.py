@@ -28,7 +28,7 @@ shutil.copytree(R/'public/assets/legacy',S/'assets/legacy',dirs_exist_ok=True)
 cfg=yaml.safe_load((S/'_config.yml').read_text()); cfg.update(name='MVAS Lab',title=site['zh']['labName'],institution=site['zh']['department'],email=site['zh']['email'],photo='../assets/legacy/images/lab_logo_img.png',description=site['zh']['tagline'],links={},lang='zh-CN',url='http://127.0.0.1:4000')
 cfg['scholar']['last_name']=''; cfg['scholar']['first_name']=[]
 cfg['exclude']=list(dict.fromkeys(cfg['exclude']+['UPSTREAM.md','README-MVAS.md','migration-generated.json'])); (S/'_config.yml').write_text(yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False))
-nav=['about','publications','talks','research','software','team','teaching','blog']; zh=['关于我们','论文成果','学术报告','研究项目','开源软件','团队成员','教学','博客']
+nav=['about','publications','talks','research','team','teaching','blog']; zh=['关于我们','论文成果','学术报告','研究项目','团队成员','教学','博客']
 i18n={}
 for lang in ['zh','en']:
  prefix='' if lang=='zh' else '/en'; t=lambda a,b: a if lang=='zh' else b
@@ -77,7 +77,7 @@ for lang in ['zh','en']:
  page('about',t('关于我们','About'),'# '+site[lang]['labName']+'\n\n'+site[lang]['tagline']+'\n\n'+site[lang]['department']+'\n\n'+site[lang]['address']+'\n\n'+link('join',j['title']))
  for slug,label in [('talks',t('学术报告','Talks')),('software',t('开源软件','Software')),('teaching',t('教学','Teaching')),('blog',t('博客','Blog'))]: page(slug,label,'# '+label+'\n\n'+t('暂无公开条目。','No entries yet.'))
  page('publications',t('论文成果','Publications'),'# '+t('论文成果','Publications')+'\n\n<input class="pub-search" id="pubSearch" placeholder="'+t('按题名、作者或年份筛选…','Filter by title, author, or year…')+'">\n<div class="section-card" id="pubList">{% bibliography --file ref-'+lang+' %}</div>')
- home=f'<h1 class="home-hero">{esc(site[lang]["labName"])}</h1><p class="home-hero-sub">{esc(site[lang]["department"])}</p><div class="chip-container">'+''.join(link('projects/'+p['contentId'],p['title']).replace('<a ','<a class="chip" ') for p in projects)+'</div>\n\n'+site[lang]['tagline']+f'\n\n<div class="callout callout-success"><div class="callout-title">{link("join",j["title"])}</div><p>{esc(j["intro"])}</p></div><div class="banner-frame">{image("/assets/legacy/images/challenge-cup-2026.webp","")}</div>\n\n## '+t('代表论文','Selected publications')+'\n\n<div class="section-card selected-pubs">{% bibliography --file ref-'+lang+' --query @*[selected=true] %}</div>\n\n## '+t('关于实验室','About the laboratory')+'\n\n'+site[lang]['tagline']
+ home=f'<h1 class="home-hero">{esc(site[lang]["labName"])}</h1><p class="home-hero-sub">{esc(site[lang]["department"])}</p><div class="chip-container">'+''.join(link('projects/'+p['contentId'],p['title']).replace('<a ','<a class="chip" ') for p in projects)+'</div>\n\n'+site[lang]['tagline']+f'\n\n<div class="callout callout-success"><div class="callout-title">{link("join",j["title"])}</div><p>{esc(j["intro"])}</p></div><div class="banner-frame">{image("/assets/legacy/images/challenge-cup-2026.webp","")}</div>\n\n## '+t('关于实验室','About the laboratory')+'\n\n'+site[lang]['tagline']
  page('',t('首页','Home'),home,'homelay')
  i18n[lang]['newsitems']=[{'date':'2025','headline':award_title,'path':award_url}]+[{'date':n.get('sourceDate',''),'headline':n['title'],'path':prefix+'/news/'+n['contentId']+'/'} for n in news]
 (S/'_data/i18n.yml').write_text(yaml.safe_dump(i18n,allow_unicode=True,sort_keys=False))

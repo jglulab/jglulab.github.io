@@ -28,10 +28,6 @@ Seeing, understanding, and acting in the physical world.
 </div>
 <script defer src="{{ '/assets/js/challenge-cup.js' | relative_url }}"></script>
 
-## Selected publications
-
-<div markdown="0" class="section-card selected-pubs">{% bibliography --file ref-en --query @*[selected=true] %}</div>
-
 ## About the laboratory
 
 Seeing, understanding, and acting in the physical world.

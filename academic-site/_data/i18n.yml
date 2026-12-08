@@ -19,8 +19,6 @@ zh:
     label: 学术报告
   - name: research
     label: 研究项目
-  - name: software
-    label: 开源软件
   - name: team
     label: 团队成员
   - name: teaching
@@ -61,8 +59,6 @@ en:
     label: Talks
   - name: research
     label: Research
-  - name: software
-    label: Software
   - name: team
     label: Team
   - name: teaching

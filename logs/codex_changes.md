@@ -273,3 +273,8 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 ## 2026-12-08 高被引学者新闻移入动态
 - index.html、en/index.html 移除独立海报区，新闻标题直达原文。同步 news/index.html、en/news/index.html、academic-site/_pages/{zh,en}-news.md、_data/i18n.yml、_includes/sidebar.html 和 scripts/academic-migrate.py。沿用榜单年份，首页上限从 3 调至 4 以保留原三条。
 - 已检查各页原文链接唯一、独立区块移除、双语 YAML、迁移脚本语法及 git diff --check。未验证完整构建、线上部署和微信访问。
+
+## 2026-12-08 首页邮箱、代表论文与全站导航
+- 中英文 index.html 和 academic-site/_includes/sidebar.html 在信封右侧显示原 mailto 地址，整行可点击。首页及 academic-site/_pages/{zh,en}-.md 移除代表论文，避免重复展示。
+- 全站中英文静态 HTML、academic-site/_data/i18n.yml 与 scripts/academic-migrate.py 同步移除软件导航，保留原页面；迁移脚本同步取消首页论文区。
+- 已核对双语首页邮箱、四条动态、论文 DOI 仅从首页移除且论文页保留、静态导航无软件项。YAML、Python 语法与差异检查通过。未验证完整构建、浏览器布局及线上部署。

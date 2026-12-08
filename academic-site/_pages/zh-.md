@@ -28,10 +28,6 @@ title: 首页
 </div>
 <script defer src="{{ '/assets/js/challenge-cup.js' | relative_url }}"></script>
 
-## 代表论文
-
-<div markdown="0" class="section-card selected-pubs">{% bibliography --file ref-zh --query @*[selected=true] %}</div>
-
 ## 关于实验室
 
 让机器在真实世界中看见、理解并自主行动。
