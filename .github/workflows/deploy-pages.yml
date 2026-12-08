@@ -1,4 +1,4 @@
-name: Deploy five sites
+name: Deploy six sites
 on:
   push:
     branches: [main]
@@ -23,6 +23,8 @@ jobs:
         with: {ref: academic-template-mvas, path: academic, persist-credentials: false}
       - uses: actions/checkout@v4
         with: {ref: mit-red-white-rebuild, path: mit, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {ref: mit, path: mit-new, persist-credentials: false}
       - uses: actions/checkout@v4
         with: {ref: sjtu-red-lab-redesign, path: sjtu, persist-credentials: false}
       - uses: actions/checkout@v4

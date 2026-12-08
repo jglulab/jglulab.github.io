@@ -237,3 +237,7 @@
 
 ## 2026-12-08 素材规则同步
 AGENTS.md 从旧 COS 约定更新为独立仓库、清单映射与本地回退机制，明确修改后须同步全部分支并核对 Git blob。五个版本使用同一规则来源。
+
+## 2026-12-08 发布新版 MIT
+- 修改 .github/workflows/deploy-pages.yml 和 scripts/assemble-pages.py，将 mit 独立装配到 /mit-new/，保留旧 /mit/ 和其余路径。五站改为六站，增加双语入口和子目录链接检查。
+- YAML 解析及 Python 编译通过，提交时线上发布尚未验证。

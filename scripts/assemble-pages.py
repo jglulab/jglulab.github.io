@@ -5,7 +5,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 root = Path('_site')
 root.mkdir()
-for version in ('main', 'mit', 'sjtu'):
+for version in ('main', 'mit', 'mit-new', 'sjtu'):
     target = root if version == 'main' else root / version
     target.mkdir(exist_ok=True)
     for item in Path(version).iterdir():
@@ -36,7 +36,7 @@ class Links(HTMLParser):
                 raise FileNotFoundError((relative, value))
 
 
-for name in ('', 'academic', 'mit', 'sjtu', 'spacelab'):
+for name in ('', 'academic', 'mit', 'mit-new', 'sjtu', 'spacelab'):
     prefix = name + '/' if name else ''
     english = 'en/index.html' if name in ('', 'academic') else 'index_en.html'
     for entry in ('index.html', english):
@@ -44,8 +44,8 @@ for name in ('', 'academic', 'mit', 'sjtu', 'spacelab'):
             raise ValueError(prefix + entry)
     for page in (root / prefix).rglob('*.html'):
         relative = page.relative_to(root).as_posix()
-        if not name and relative.split('/')[0] in ('academic', 'mit', 'sjtu', 'spacelab'):
+        if not name and relative.split('/')[0] in ('academic', 'mit', 'mit-new', 'sjtu', 'spacelab'):
             continue
         if page.name != 'test.html':
             Links().feed(page.read_text())
-print('Checked all five sites')
+print('Checked all six sites')
