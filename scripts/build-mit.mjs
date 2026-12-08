@@ -90,22 +90,25 @@ for (const lang of ["zh", "en"]) {
   const intro = `<p>${join.intro}</p><p>${join.roles.join(t("、", " · "))}</p>
 <p>${t("请将以下材料发送至", "Send the following to")} ${email(join.contact)}</p>
 <ul>${join.materials.map((v) => `<li>${v}</li>`).join("")}</ul>`;
+  const slides = [
+    ...projects,
+    { title: t("擂主合影", "Challenge Cup Champions"), cover: "assets/cup-2026/0.webp", photo: "擂主合影" },
+    { title: t("实验室合照", "Lab Group Photo"), cover: "assets/cup-2026/4.webp", photo: "合照2" },
+  ];
   const projectURL = (p) => "BASE/projects/" + p.slug + "/";
   page(
     "",
-    `<section class="carousel" tabindex="0" aria-label="${labels.research}">
-<div class="track">${projects
+    `<section class="carousel" tabindex="0" aria-label="${t("科研项目与合影", "Research and group photos")}">
+<div class="track">${slides
       .map(
         (p, i) => `<article class="slide" ${i ? "inert" : ""}>
-<img src="ROOT/${p.cover}" alt="${p.title}" fetchpriority="${i ? "low" : "high"}">
-<div class="caption"><h1>${p.title}</h1><a class="cta" href="${projectURL(p)}">${learn}</a></div></article>`,
+<img ${p.photo ? `data-photo="${p.photo}" ` : ""}src="ROOT/${p.cover}" alt="${p.title}" fetchpriority="${i ? "low" : "high"}">
+<div class="caption"><h1>${p.title}</h1>${p.photo ? "" : `<a class="cta" href="${projectURL(p)}">${learn}</a>`}</div></article>`,
       )
       .join("\n")}</div>
 <button class="prev" aria-label="${t("上一个", "Previous")}"></button><button class="next" aria-label="${t("下一个", "Next")}"></button>
-<div class="dots">${projects.map((p, i) => `<button aria-label="${p.title}" aria-pressed="${!i}"></button>`).join("")}</div>
+<div class="dots">${slides.map((p, i) => `<button aria-label="${p.title}" aria-pressed="${!i}"></button>`).join("")}</div>
 <button class="pause" aria-label="${t("暂停或继续播放", "Pause or play")}" aria-pressed="false">Ⅱ</button></section>
-<cup-gallery></cup-gallery>
-<script defer src="ROOT/assets/cup-gallery.js"></script>
 <section class="intro"><h2>${t("想加入我们的研究吗？", "Interested in working with us?")}</h2>${bar}
 <div class="copy"><p>${site.labName} · ${site.department}</p><p>${site.tagline}</p>${intro}</div>
 <a class="cta" href="BASE/join/">${learn}</a></section>

@@ -164,16 +164,6 @@ nav a:hover,
 .menu {
   display: none;
 }
-/* Match the 4:3 photo and 44px caption before the gallery upgrades. */
-cup-gallery:not(:defined) {
-  display: block;
-  width: min(92%, 840px);
-  margin: 2rem auto;
-  aspect-ratio: 4 / 3;
-  box-sizing: content-box;
-  padding-bottom: 44px;
-}
-
 /* Project reel */
 .carousel {
   position: relative;
@@ -871,4 +861,14 @@ address {
   .brand .short-name {
     font-size: 10px;
   }
+}
+
+.carousel .slide img[data-photo] {
+  object-fit: contain;
+}
+.slide img[data-photo] + .caption {
+  top: auto;
+  height: auto;
+  padding-block: 1rem 2rem;
+  background: linear-gradient(transparent, #000b);
 }

@@ -5,6 +5,14 @@ if (location.hostname === "jglulab.github.io") {
   const script = document.createElement("script");
   script.src = "/asset/shared.js";
   document.head.append(script);
+  for (const image of all(".slide img[data-photo]")) {
+    const fallback = image.src;
+    image.onerror = () => {
+      image.onerror = null;
+      image.src = fallback;
+    };
+    image.src = "/asset/日常新闻/2026挑战杯/网页/" + image.dataset.photo + ".webp";
+  }
 }
 const menu = one(".menu");
 function setMenu(open) {
@@ -52,22 +60,22 @@ if (reel) {
       timer = setInterval(() => go(selected + 1), 5000);
     }
   }
-  // Order the previous, active and next panels cyclically so wrapping travels one width.
+  // Place the two transitioning slides first, regardless of the total count.
   function go(index) {
     const next = (index + slides.length) % slides.length;
     const direction = next === (selected + 1) % slides.length ? 1 : -1;
     if (next === selected) return;
     slides.forEach((slide, i) => {
       slide.style.order =
-        i === selected ? 1 : i === next ? 1 + direction : 1 - direction;
+        i === selected ? 0 : i === next ? direction : 2;
       slide.inert = i !== next;
       dots[i].setAttribute("aria-pressed", i === next);
     });
     track.style.transition = "none";
-    track.style.transform = "translateX(-100%)";
+    track.style.transform = direction > 0 ? "translateX(0)" : "translateX(-100%)";
     track.getBoundingClientRect();
     track.style.transition = "";
-    track.style.transform = `translateX(${-(1 + direction) * 100}%)`;
+    track.style.transform = direction > 0 ? "translateX(-100%)" : "translateX(0)";
     selected = next;
     schedule();
   }
