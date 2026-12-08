@@ -174,3 +174,6 @@
 - 格式检查边界：Academic 提交前的 git diff --cached --check 对原模板 LICENSE、字体许可证、mathjax 及部分生成页报告行尾空白/末尾空行；这些格式提示没有改写上游原文，不能将该项声称为全部通过。此前 git diff --check 仅检查当时已跟踪文件差异并通过。功能与产物检查结果如上。
 - 推送方式：普通显式分支 refspec，计划原子推送上述五个源分支并设置跟踪；操作结果以随后读取 GitHub 远端 SHA 与本地逐一对账为准，不预写尚未发生的成功。
 - 未验证：本轮未重新运行所有浏览器测试或重建各版本，不声称性能、视觉或招生效果变化；未合并、未强推、未执行正式部署。
+
+## 2026-12-08 五版本 Pages 部署
+新增 .github/workflows 自动触发。main 的 scripts/assemble-pages.py 合并根站与 academic、mit、sjtu、spacelab 子目录，检查双语入口和静态链接，成功后统一发布。Academic 调整 _config.yml 和补齐 _rfs.scss，SpaceLab 的 scripts/check-branch.mjs 跟随新分支名。独立副本 Jekyll、Astro 构建和五站静态检查通过，远端部署待验证。

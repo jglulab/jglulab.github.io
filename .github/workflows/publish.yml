@@ -1,0 +1,11 @@
+name: Publish website versions
+on:
+  push:
+    branches: [spacelab-mvas]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    uses: jglulab/jglulab.github.io/.github/workflows/deploy-pages.yml@main
