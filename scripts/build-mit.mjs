@@ -91,9 +91,9 @@ for (const lang of ["zh", "en"]) {
 <p>${t("请将以下材料发送至", "Send the following to")} ${email(join.contact)}</p>
 <ul>${join.materials.map((v) => `<li>${v}</li>`).join("")}</ul>`;
   const slides = [
-    ...projects,
-    { title: t("擂主合影", "Challenge Cup Champions"), cover: "assets/cup-2026/0.webp", photo: "擂主合影" },
     { title: t("实验室合照", "Lab Group Photo"), cover: "assets/cup-2026/4.webp", photo: "合照2" },
+    { title: t("擂主合影", "Challenge Cup Champions"), cover: "assets/cup-2026/0.webp", photo: "擂主合影" },
+    ...projects,
   ];
   const projectURL = (p) => "BASE/projects/" + p.slug + "/";
   page(

@@ -190,7 +190,7 @@ footer img {
   height: 100%;
   object-fit: cover;
 }
-.slide:first-child img {
+.slide img[src$="bipedal_robot.png"] {
   object-position: 50% 42%;
 }
 .caption {

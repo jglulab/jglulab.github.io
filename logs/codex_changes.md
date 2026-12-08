@@ -281,3 +281,6 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 
 ## 2026-12-08 恢复合影黑色渐变
 - assets/mit.css：按要求恢复原底部黑色渐变、白色标题和控件，保留白底。与 5de6758 比较 CSS 仅背景色一行不同。未验证真机。
+
+## 2026-12-08 合照优先展示
+- scripts/build-mit.mjs、index.html、en/index.html、assets/mit.css：合照2、擂主合影从第五和第四移到第一和第二，其余项目相对顺序不变，双足图片构图按文件名保留。Chrome 1440×844 和 390×844 双语首张及下一张加载、视口位置验证通过。未测真机。
