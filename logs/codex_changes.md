@@ -228,3 +228,6 @@
 
 ## 2026-12-08 Academic 接替旧 main
 以 cca763f 为基础，将 academic-site/_config.yml 指向组织域名，补齐被忽略的 Bootstrap _rfs.scss，生产构建 34 个 HTML 到根目录，.nojekyll 避免重复构建。旧 index 双语入口和 htmls 栏目转入对应新版，旧项目入口转研究总览。构建成功，生成 HTML 无 COS 和本机地址，线上待验证。
+
+## 2026-12-08 五版本 Pages 部署
+新增 .github/workflows 自动触发。main 的 scripts/assemble-pages.py 合并根站与 academic、mit、sjtu、spacelab 子目录，检查双语入口和静态链接，成功后统一发布。Academic 调整 _config.yml 和补齐 _rfs.scss，SpaceLab 的 scripts/check-branch.mjs 跟随新分支名。独立副本 Jekyll、Astro 构建和五站静态检查通过，远端部署待验证。
