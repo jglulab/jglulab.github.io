@@ -872,9 +872,7 @@ address {
   top: auto;
   height: auto;
   padding-block: 1rem 2rem;
-  background: transparent;
-  color: #111;
-  text-shadow: 0 0 3px white, 0 0 6px white;
+  background: linear-gradient(transparent, #000b);
 }
 
 .award {
@@ -916,12 +914,4 @@ address {
   .award { grid-template-columns: 88px minmax(0, 1fr); gap: 16px; }
   .award h2 { font-size: 18px; }
   .award p { font-size: 13px; letter-spacing: normal; }
-}
-.carousel:has(.slide:not([inert]) img[data-photo]) .pause {
-  color: #222;
-  text-shadow: 0 0 3px white;
-}
-.carousel:has(.slide:not([inert]) img[data-photo]) .dots button:after {
-  background: #333;
-  box-shadow: 0 0 2px white;
 }
