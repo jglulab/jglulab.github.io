@@ -284,3 +284,6 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 
 ## 2026-12-08 合照优先展示
 - scripts/build-mit.mjs、index.html、en/index.html、assets/mit.css：合照2、擂主合影从第五和第四移到第一和第二，其余项目相对顺序不变，双足图片构图按文件名保留。Chrome 1440×844 和 390×844 双语首张及下一张加载、视口位置验证通过。未测真机。
+
+## 2026-12-08 实验室合照标题宋体
+- assets/mit.css：仅中文合照2标题改用 SimSun 宋体，缺字库时回退至华文宋体或 Noto Serif CJK SC 等衬线字体。Chrome 1440 和 390 像素双语计算样式验证仅目标标题命中，未测真机。

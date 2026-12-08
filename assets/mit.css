@@ -915,3 +915,7 @@ address {
   .award h2 { font-size: 18px; }
   .award p { font-size: 13px; letter-spacing: normal; }
 }
+
+html:lang(zh) .slide img[data-photo="合照2"] + .caption h1 {
+  font-family: SimSun, "宋体", "Songti SC", "Noto Serif CJK SC", serif;
+}
