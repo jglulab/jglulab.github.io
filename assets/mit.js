@@ -6,12 +6,10 @@ if (location.hostname === "jglulab.github.io") {
   script.src = "/asset/shared.js";
   document.head.append(script);
   for (const image of all(".slide img[data-photo]")) {
-    const fallback = image.src;
-    image.onerror = () => {
-      image.onerror = null;
-      image.src = fallback;
-    };
-    image.src = "/asset/日常新闻/2026挑战杯/网页/" + image.dataset.photo + ".webp";
+    // Keep the bundled photo visible until its shared replacement is ready.
+    const shared = new Image();
+    shared.onload = () => { image.src = shared.src; };
+    shared.src = "/asset/日常新闻/2026挑战杯/网页/" + image.dataset.photo + ".webp";
   }
 }
 const menu = one(".menu");
@@ -51,6 +49,7 @@ if (reel) {
     pause = one(".pause");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let selected = 0,
+    pending,
     timer,
     paused = reduced.matches,
     hover = false,
@@ -65,12 +64,33 @@ if (reel) {
       !document.hidden &&
       !reel.querySelector(".caption a:focus")
     ) {
-      timer = setInterval(() => go(selected + 1), 5000);
+      timer = setInterval(() => {
+        if (!pending) go(selected + 1, true);
+      }, 5000);
+    } else if (pending?.automatic) {
+      cancelPending();
     }
   }
-  function go(index) {
+  function cancelPending() {
+    pending?.controller.abort();
+    pending = null;
+  }
+  function go(index, automatic = false) {
+    cancelPending();
     const next = (index + slides.length) % slides.length;
     if (next === selected) return;
+    // Switch the image, title and counter together, even on a slow connection.
+    const image = slides[next].querySelector("img");
+    if (!image.complete) {
+      const controller = new AbortController();
+      pending = { controller, automatic };
+      const options = { once: true, signal: controller.signal };
+      image.addEventListener("load", () => go(next, automatic), options);
+      image.addEventListener("error", cancelPending, options);
+      image.fetchPriority = "high";
+      return;
+    }
+    if (!image.naturalWidth) return;
     slides.forEach((slide, i) => {
       slide.inert = i !== next;
       dots[i].setAttribute("aria-pressed", i === next);

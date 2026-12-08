@@ -56,7 +56,7 @@ for (const lang of ["zh", "en"]) {
     const link = (k) =>
       `<a href="${base}${url(k)}"${section === k ? ' aria-current="page"' : ""}>${labels[k]}</a>`;
     const other = root + (en ? "" : "en/") + url(path);
-    const version = path ? "" : "?v=20261208-home";
+    const version = path ? "" : "?v=20261208-home2";
     const homeNav = ["", "about", "team", "research", "publications", "news", "join"];
     const contact = t("联系我们", "Contact");
     const output = `<!doctype html>
