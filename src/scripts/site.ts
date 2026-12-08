@@ -12,3 +12,10 @@ document.querySelectorAll<HTMLImageElement|HTMLVideoElement>('[data-media] img,[
 document.querySelectorAll<HTMLElement>('[data-copy]').forEach(el=>el.addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(el.dataset.copy!);ok=true;}catch{}const status=document.querySelector('[data-copy-status]');if(status)status.textContent=ok?(locale==='en'?'Email copied':'邮箱已复制'):(locale==='en'?'Please copy manually: ':'请手动复制：')+el.dataset.copy;}));
 const missing=document.querySelector<HTMLElement>('[data-missing-project]');if(missing)missing.hidden=!new URLSearchParams(location.search).has('missingProject');
 applyLanguage(locale);
+
+// Local previews keep using their packaged media.
+if (typeof window !== 'undefined' && window.location.hostname === 'jglulab.github.io') {
+  const library = document.createElement('script');
+  library.src = '/asset/shared.js';
+  document.head.append(library);
+}
