@@ -181,7 +181,7 @@ ${p.slug === "auto-sweeper" ? `<a href="BASE/publications/#paper-1">${sources[0]
         "我们是上海交通大学机器视觉与自主系统实验室的教师、研究人员与学生。",
         "Our faculty, researchers and students work together on machine vision and autonomous systems at Shanghai Jiao Tong University.",
       ),
-      "images/team_photo.jpg",
+      "images/challenge-cup-2026.webp",
     ) +
       filters(status + sort) +
       groups
@@ -266,12 +266,12 @@ ${p.email ? email(p.email) : ""}${["homepage", "scholar", "github"]
     page(k, `<article class="article"><h1>${labels[k]}</h1>${body}</article>`);
   article(
     "join",
-    `<img src="ROOT/images/team_photo.jpg" alt="${labels.team}"><h2>${join.title}</h2>${intro}`,
+    `<img src="ROOT/images/challenge-cup-2026.webp" alt="${labels.team}"><h2>${join.title}</h2>${intro}`,
   );
   article(
     "about",
     `<h2>${site.labName}</h2><p>${site.tagline}</p><p>${site.department}<br>${site.address}</p>
-<img src="ROOT/images/team_photo.jpg" alt="${labels.team}"><a href="BASE/join/">${join.title}</a>`,
+<img src="ROOT/images/challenge-cup-2026.webp" alt="${labels.team}"><a href="BASE/join/">${join.title}</a>`,
   );
   article(
     "news",

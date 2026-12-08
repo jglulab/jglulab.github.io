@@ -9,7 +9,7 @@ title: 无人驾驶道路清洁机器人
 
 # 无人驾驶道路清洁机器人
 
-<img src="{{ '/assets/legacy/images/team_photo.jpg' | relative_url }}" class="research-thumb" alt="" loading="lazy">
+<img src="{{ '/assets/legacy/images/auto_sweeper.png' | relative_url }}" class="research-thumb" alt="" loading="lazy">
 
 面向复杂道路环境的自主清洁系统。
 
