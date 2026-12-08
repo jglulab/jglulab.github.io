@@ -104,6 +104,8 @@ for (const lang of ["zh", "en"]) {
 <button class="prev" aria-label="${t("上一个", "Previous")}"></button><button class="next" aria-label="${t("下一个", "Next")}"></button>
 <div class="dots">${projects.map((p, i) => `<button aria-label="${p.title}" aria-pressed="${!i}"></button>`).join("")}</div>
 <button class="pause" aria-label="${t("暂停或继续播放", "Pause or play")}" aria-pressed="false">Ⅱ</button></section>
+<cup-gallery></cup-gallery>
+<script defer src="ROOT/assets/cup-gallery.js"></script>
 <section class="intro"><h2>${t("想加入我们的研究吗？", "Interested in working with us?")}</h2>${bar}
 <div class="copy"><p>${site.labName} · ${site.department}</p><p>${site.tagline}</p>${intro}</div>
 <a class="cta" href="BASE/join/">${learn}</a></section>`,
