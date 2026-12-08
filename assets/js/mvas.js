@@ -10,3 +10,10 @@
   document.querySelectorAll('[aria-label]').forEach(e=>{if(labels[e.ariaLabel])e.ariaLabel=labels[e.ariaLabel]});
  }
 })();
+
+// Local previews keep using their packaged media.
+if (typeof window !== 'undefined' && window.location.hostname === 'jglulab.github.io') {
+  const library = document.createElement('script');
+  library.src = '/asset/shared.js';
+  document.head.append(library);
+}
