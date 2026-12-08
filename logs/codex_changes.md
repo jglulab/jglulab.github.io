@@ -278,3 +278,7 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 - 中英文 index.html 和 academic-site/_includes/sidebar.html 在信封右侧显示原 mailto 地址，整行可点击。首页及 academic-site/_pages/{zh,en}-.md 移除代表论文，避免重复展示。
 - 全站中英文静态 HTML、academic-site/_data/i18n.yml 与 scripts/academic-migrate.py 同步移除软件导航，保留原页面；迁移脚本同步取消首页论文区。
 - 已核对双语首页邮箱、四条动态、论文 DOI 仅从首页移除且论文页保留、静态导航无软件项。YAML、Python 语法与差异检查通过。未验证完整构建、浏览器布局及线上部署。
+
+## 2026-12-08 招募信息移入关于实验室，轮播改为两侧控制
+- index.html、en/index.html、academic-site/_pages/{zh,en}-.md、scripts/academic-migrate.py 将完整招募块移至实验室介绍后，保留链接。assets/js/challenge-cup.js 及 academic-site 下同路径脚本以图片左右等高半透明按钮替代底部标题和计数，宽 44–64px，保留五图循环，避免占用图片下方空间。
+- 双语顺序和唯一性、脚本语法、差异检查通过。本地 Chromium 中文首页 390px 和 1280px 下验证按钮等高、前后切换及首张回绕至末张。英文交互、完整构建与线上部署未验证。

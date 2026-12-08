@@ -20,10 +20,22 @@
   original.alt = english ? 'Lab group photo' : '实验室合照';
 
 
+  frame.style.position = 'relative';
   const bar = document.createElement('div');
-  bar.className = 'banner-caption cup-controls';
-  const caption = document.createElement('span');
-  caption.setAttribute('aria-live', 'polite');
+  bar.className = 'cup-sides';
+  const style = document.createElement('style');
+  style.textContent = `
+    .cup-sides button {
+      position:absolute; top:0; bottom:0; width:clamp(44px, 7%, 64px);
+      border:0; padding:0; cursor:pointer; color:white; font:32px/1 sans-serif;
+      background:rgb(0 0 0 / 14%); text-shadow:0 1px 4px #333;
+    }
+    .cup-sides button:first-child { left:0 }
+    .cup-sides button:last-child { right:0 }
+    .cup-sides button:hover, .cup-sides button:focus-visible { background:rgb(0 0 0 / 32%) }
+    .cup-sides button:focus-visible { outline:2px solid white; outline-offset:-4px }
+  `;
+  frame.append(style);
   let current = -1;
   let request = 0;
 
@@ -42,7 +54,6 @@
       if (ticket !== request || next === current) return;
       frame.querySelector('img').replaceWith(image);
       current = next;
-      caption.textContent = image.alt + '  ·  ' + (current + 1) + ' / ' + images.length;
       if (!bar.isConnected) frame.append(bar);
       return;
     }
@@ -57,7 +68,7 @@
     return control;
   }
 
-  bar.append(button(english ? 'Previous photo' : '上一张', '←', -1),
-    caption, button(english ? 'Next photo' : '下一张', '→', 1));
+  bar.append(button(english ? 'Previous photo' : '上一张', '‹', -1),
+    button(english ? 'Next photo' : '下一张', '›', 1));
   show(1);
 })();

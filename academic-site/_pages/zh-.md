@@ -17,12 +17,6 @@ title: 首页
 
 让机器在真实世界中看见、理解并自主行动。
 
-<div markdown="0" class="callout callout-success">
-<div markdown="0" class="callout-title">
-<a href="{{ '/join/' | relative_url }}">加入 MVAS Lab</a>
-</div>
-<p>我们欢迎对机器视觉、机器人与自主系统研究感兴趣的同学联系实验室。</p>
-</div>
 <div markdown="0" class="banner-frame">
 <img src="{{ '/assets/legacy/images/challenge-cup-2026.webp' | relative_url }}" class="" alt="" loading="lazy">
 </div>
@@ -31,3 +25,10 @@ title: 首页
 ## 关于实验室
 
 让机器在真实世界中看见、理解并自主行动。
+
+<div markdown="0" class="callout callout-success">
+<div markdown="0" class="callout-title">
+<a href="{{ '/join/' | relative_url }}">加入 MVAS Lab</a>
+</div>
+<p>我们欢迎对机器视觉、机器人与自主系统研究感兴趣的同学联系实验室。</p>
+</div>

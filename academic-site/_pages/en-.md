@@ -17,12 +17,6 @@ title: Home
 
 Seeing, understanding, and acting in the physical world.
 
-<div markdown="0" class="callout callout-success">
-<div markdown="0" class="callout-title">
-<a href="{{ '/en/join/' | relative_url }}">Join MVAS Lab</a>
-</div>
-<p>We welcome students interested in machine vision, robotics, and autonomous systems to contact the laboratory.</p>
-</div>
 <div markdown="0" class="banner-frame">
 <img src="{{ '/assets/legacy/images/challenge-cup-2026.webp' | relative_url }}" class="" alt="" loading="lazy">
 </div>
@@ -31,3 +25,10 @@ Seeing, understanding, and acting in the physical world.
 ## About the laboratory
 
 Seeing, understanding, and acting in the physical world.
+
+<div markdown="0" class="callout callout-success">
+<div markdown="0" class="callout-title">
+<a href="{{ '/en/join/' | relative_url }}">Join MVAS Lab</a>
+</div>
+<p>We welcome students interested in machine vision, robotics, and autonomous systems to contact the laboratory.</p>
+</div>
