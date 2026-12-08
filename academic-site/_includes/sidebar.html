@@ -28,7 +28,7 @@
 <div class="section-card" style="margin-top: var(--space-6);">
 <h2 style="margin-top: 0; font-size: 1.125rem;">{{ ui.news }}</h2>
 <div class="news-timeline">
-{% for article in ui.newsitems limit:3 %}
+{% for article in ui.newsitems limit:4 %}
 <div class="news-item">
 <div class="news-date">{{ article.date }}</div>
 <div class="news-headline"><a href="{{ article.path | relative_url }}">{{ article.headline }}</a></div>

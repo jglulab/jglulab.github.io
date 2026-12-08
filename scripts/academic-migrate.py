@@ -67,6 +67,9 @@ for lang in ['zh','en']:
  page('team',t('团队成员','Team'),tb)
  j=join[lang]; page('join',j['title'],'# '+j['title']+'\n\n'+j['intro']+'\n\n'+ '\n'.join('- '+x for x in j['roles'])+'\n\n## '+t('联系材料','Materials')+'\n\n'+'\n'.join('- '+x for x in j['materials'])+f'\n\n[{j["contact"]}](mailto:{j["contact"]})')
  nb='# '+t('动态','News')+'\n\n<div class="news-timeline">'
+ award_title=t('卢俊国教授连续十年入选爱思唯尔“中国高被引学者”榜单','Prof. Junguo Lu named a Highly Cited Chinese Researcher by Elsevier for ten consecutive years')
+ award_url='https://mp.weixin.qq.com/s/w2corZSSD8DJ8KGdBv1_SA'
+ nb+=f'<div class="news-item"><div class="news-date">2025</div><div class="news-headline"><a href="{award_url}">{award_title}</a></div></div>'
  for n in news:
   date=n.get('sourceDate',''); nb+=f'<div class="news-item"><div class="news-date">{t("来源日期：","Source date: ")}{esc(date)}</div><div class="news-headline">{link("news/"+n["contentId"],n["title"])}</div></div>'
   page('news/'+n['contentId'],n['title'],'# '+n['title']+'\n\n'+t('来源日期：','Source date: ')+date+'\n\n'+esc(n.get('category',''))+'\n\n'+n.get('description','')+'\n\n'+n['_body'])
@@ -76,7 +79,7 @@ for lang in ['zh','en']:
  page('publications',t('论文成果','Publications'),'# '+t('论文成果','Publications')+'\n\n<input class="pub-search" id="pubSearch" placeholder="'+t('按题名、作者或年份筛选…','Filter by title, author, or year…')+'">\n<div class="section-card" id="pubList">{% bibliography --file ref-'+lang+' %}</div>')
  home=f'<h1 class="home-hero">{esc(site[lang]["labName"])}</h1><p class="home-hero-sub">{esc(site[lang]["department"])}</p><div class="chip-container">'+''.join(link('projects/'+p['contentId'],p['title']).replace('<a ','<a class="chip" ') for p in projects)+'</div>\n\n'+site[lang]['tagline']+f'\n\n<div class="callout callout-success"><div class="callout-title">{link("join",j["title"])}</div><p>{esc(j["intro"])}</p></div><div class="banner-frame">{image("/assets/legacy/images/challenge-cup-2026.webp","")}</div>\n\n## '+t('代表论文','Selected publications')+'\n\n<div class="section-card selected-pubs">{% bibliography --file ref-'+lang+' --query @*[selected=true] %}</div>\n\n## '+t('关于实验室','About the laboratory')+'\n\n'+site[lang]['tagline']
  page('',t('首页','Home'),home,'homelay')
- i18n[lang]['newsitems']=[{'date':n.get('sourceDate',''),'headline':n['title'],'path':prefix+'/news/'+n['contentId']+'/'} for n in news]
+ i18n[lang]['newsitems']=[{'date':'2025','headline':award_title,'path':award_url}]+[{'date':n.get('sourceDate',''),'headline':n['title'],'path':prefix+'/news/'+n['contentId']+'/'} for n in news]
 (S/'_data/i18n.yml').write_text(yaml.safe_dump(i18n,allow_unicode=True,sort_keys=False))
 for biblang in ['zh','en']:
  pubs=pairs('publications',biblang); bib=[]

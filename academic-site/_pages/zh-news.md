@@ -11,6 +11,10 @@ title: 动态
 
 <div markdown="0" class="news-timeline">
 <div markdown="0" class="news-item">
+<div markdown="0" class="news-date">2025</div>
+<div markdown="0" class="news-headline"><a href="https://mp.weixin.qq.com/s/w2corZSSD8DJ8KGdBv1_SA">卢俊国教授连续十年入选爱思唯尔“中国高被引学者”榜单</a></div>
+</div>
+<div markdown="0" class="news-item">
 <div markdown="0" class="news-date">来源日期：2025-09-01</div>
 <div markdown="0" class="news-headline">
 <a href="{{ '/news/fu-phd-defense-2025/' | relative_url }}">博士论文答辩成功</a>

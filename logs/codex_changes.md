@@ -269,3 +269,7 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 ## 2026-12-08 首页圆形头像换为实验室 Logo
 - index.html、en/index.html、academic-site/_config.yml、academic-site/_includes/sidebar.html、scripts/academic-migrate.py 同步替换头像，避免重新生成时恢复合照。140px 圆框由 cover 改为 contain，白底内边距 18px，避免裁切。
 - 已核对中英文头像路径、正文合照保留、共享与本地 Logo 字节一致，git diff --check 通过。未验证浏览器渲染、在线回退和部署。
+
+## 2026-12-08 高被引学者新闻移入动态
+- index.html、en/index.html 移除独立海报区，新闻标题直达原文。同步 news/index.html、en/news/index.html、academic-site/_pages/{zh,en}-news.md、_data/i18n.yml、_includes/sidebar.html 和 scripts/academic-migrate.py。沿用榜单年份，首页上限从 3 调至 4 以保留原三条。
+- 已检查各页原文链接唯一、独立区块移除、双语 YAML、迁移脚本语法及 git diff --check。未验证完整构建、线上部署和微信访问。

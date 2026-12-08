@@ -28,6 +28,9 @@ zh:
   - name: blog
     label: 博客
   newsitems:
+  - date: '2025'
+    headline: 卢俊国教授连续十年入选爱思唯尔“中国高被引学者”榜单
+    path: https://mp.weixin.qq.com/s/w2corZSSD8DJ8KGdBv1_SA
   - date: '2025-09-01'
     headline: 博士论文答辩成功
     path: /news/fu-phd-defense-2025/
@@ -67,6 +70,9 @@ en:
   - name: blog
     label: Blog
   newsitems:
+  - date: '2025'
+    headline: Prof. Junguo Lu named a Highly Cited Chinese Researcher by Elsevier for ten consecutive years
+    path: https://mp.weixin.qq.com/s/w2corZSSD8DJ8KGdBv1_SA
   - date: '2025-09-01'
     headline: PhD Dissertation Defense Success
     path: /en/news/fu-phd-defense-2025/

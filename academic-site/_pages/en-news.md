@@ -11,6 +11,10 @@ title: News
 
 <div markdown="0" class="news-timeline">
 <div markdown="0" class="news-item">
+<div markdown="0" class="news-date">2025</div>
+<div markdown="0" class="news-headline"><a href="https://mp.weixin.qq.com/s/w2corZSSD8DJ8KGdBv1_SA">Prof. Junguo Lu named a Highly Cited Chinese Researcher by Elsevier for ten consecutive years</a></div>
+</div>
+<div markdown="0" class="news-item">
 <div markdown="0" class="news-date">Source date: 2025-09-01</div>
 <div markdown="0" class="news-headline">
 <a href="{{ '/en/news/fu-phd-defense-2025/' | relative_url }}">PhD Dissertation Defense Success</a>
