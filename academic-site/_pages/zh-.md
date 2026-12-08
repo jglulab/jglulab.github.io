@@ -24,7 +24,7 @@ title: 首页
 <p>我们欢迎对机器视觉、机器人与自主系统研究感兴趣的同学联系实验室。</p>
 </div>
 <div markdown="0" class="banner-frame">
-<img src="{{ '/assets/legacy/images/team_photo.jpg' | relative_url }}" class="" alt="" loading="lazy">
+<img src="{{ '/assets/legacy/images/challenge-cup-2026.webp' | relative_url }}" class="" alt="" loading="lazy">
 </div>
 <script defer src="{{ '/assets/js/challenge-cup.js' | relative_url }}"></script>
 

@@ -3,7 +3,7 @@
     "slug": "auto-sweeper",
     "title": "无人驾驶道路清洁机器人",
     "summary": "面向复杂道路环境的自主清洁系统。",
-    "cover": "images/team_photo.jpg",
+    "cover": "posters/auto_sweeper.png",
     "video": "https://ieeemvasl-1484396763.cos.ap-shanghai.myqcloud.com/auto_sweeper.mp4",
     "tags": ["机器视觉", "行为决策", "自主控制"],
     "challenge": "在动态道路环境中完成安全、连续的清洁作业。",

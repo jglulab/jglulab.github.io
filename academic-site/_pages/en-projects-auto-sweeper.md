@@ -9,7 +9,7 @@ title: Autonomous Road Sweeper
 
 # Autonomous Road Sweeper
 
-<img src="{{ '/assets/legacy/images/team_photo.jpg' | relative_url }}" class="research-thumb" alt="" loading="lazy">
+<img src="{{ '/assets/legacy/images/auto_sweeper.png' | relative_url }}" class="research-thumb" alt="" loading="lazy">
 
 An autonomous cleaning system for complex road environments.
 

@@ -5,7 +5,7 @@
   "title": "博士论文答辩成功",
   "description": "祝贺傅佳慧（Carol）成功完成博士论文答辩，论文题目为《低动态环境下的长效视觉对象 SLAM》。",
   "draft": false,
-  "image": "/assets/legacy/images/team_photo.jpg",
+  "image": "/assets/legacy/images/lab_logo_img.png",
   "sourceRefs": [
     "data/zh/news.json:0"
   ],

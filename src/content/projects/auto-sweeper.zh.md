@@ -5,7 +5,7 @@
   "title": "无人驾驶道路清洁机器人",
   "description": "面向复杂道路环境的自主清洁系统。",
   "draft": false,
-  "image": "/assets/legacy/images/team_photo.jpg",
+  "image": "/assets/legacy/images/auto_sweeper.png",
   "sourceRefs": [
     "data/zh/projects.json:0"
   ],

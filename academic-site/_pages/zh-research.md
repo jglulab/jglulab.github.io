@@ -11,7 +11,7 @@ title: 研究项目
 
 <div markdown="0" class="research-grid">
 <div markdown="0" class="research-card">
-<img src="{{ '/assets/legacy/images/team_photo.jpg' | relative_url }}" class="research-thumb" alt="" loading="lazy">
+<img src="{{ '/assets/legacy/images/auto_sweeper.png' | relative_url }}" class="research-thumb" alt="" loading="lazy">
 <div markdown="0" class="research-body">
 <h2 class="research-title">
 <a href="{{ '/projects/auto-sweeper/' | relative_url }}">无人驾驶道路清洁机器人</a>

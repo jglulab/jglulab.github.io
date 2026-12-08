@@ -24,7 +24,7 @@ Seeing, understanding, and acting in the physical world.
 <p>We welcome students interested in machine vision, robotics, and autonomous systems to contact the laboratory.</p>
 </div>
 <div markdown="0" class="banner-frame">
-<img src="{{ '/assets/legacy/images/team_photo.jpg' | relative_url }}" class="" alt="" loading="lazy">
+<img src="{{ '/assets/legacy/images/challenge-cup-2026.webp' | relative_url }}" class="" alt="" loading="lazy">
 </div>
 <script defer src="{{ '/assets/js/challenge-cup.js' | relative_url }}"></script>
 

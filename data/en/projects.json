@@ -3,7 +3,7 @@
     "slug": "auto-sweeper",
     "title": "Autonomous Road Sweeper",
     "summary": "An autonomous cleaning system for complex road environments.",
-    "cover": "images/team_photo.jpg",
+    "cover": "posters/auto_sweeper.png",
     "video": "https://ieeemvasl-1484396763.cos.ap-shanghai.myqcloud.com/auto_sweeper.mp4",
     "tags": ["Machine Vision", "Decision Making", "Autonomous Control"],
     "challenge": "Deliver safe, continuous cleaning in dynamic road environments.",

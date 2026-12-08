@@ -11,7 +11,7 @@ title: Research
 
 <div markdown="0" class="research-grid">
 <div markdown="0" class="research-card">
-<img src="{{ '/assets/legacy/images/team_photo.jpg' | relative_url }}" class="research-thumb" alt="" loading="lazy">
+<img src="{{ '/assets/legacy/images/auto_sweeper.png' | relative_url }}" class="research-thumb" alt="" loading="lazy">
 <div markdown="0" class="research-body">
 <h2 class="research-title">
 <a href="{{ '/en/projects/auto-sweeper/' | relative_url }}">Autonomous Road Sweeper</a>

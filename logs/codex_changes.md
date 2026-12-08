@@ -244,3 +244,6 @@ AGENTS.md 从旧 COS 约定更新为独立仓库、清单映射与本地回退�
 
 ## 2026-12-08 正式站首页展示挑战杯
 在 index.html、en/index.html 和 academic-site/_pages 的中英文首页接入 assets/js/challenge-cup.js，样式放在 assets/mvas.css，维护对应的 academic-site/assets 源文件。原单图横幅增强为五张挑战杯照片及原合照手动切换，先解码再显示，失败跳过。根据文件名选图，未使用开会记录，未验证画面内容。Chrome 本地验证 1440px 中文及 390px 英文各 6 张、前进、回环、后退，页面横向溢出均为 0。线上待验收。
+
+## 2026-12-08 清理过时合照
+删除 images 和各版本 legacy 目录中同内容的 team_photo、alumni_group_1、alumni_group_2 旧照。按引用位置更新页面、数据和生成源，团队用挑战杯合照1，清扫项目使用已有海报，旧新闻封面使用实验室标志。正式首页相册仅保留五张挑战杯照片。核对待提交树无旧图哈希及旧文件引用，线上待验收。

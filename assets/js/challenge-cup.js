@@ -18,13 +18,13 @@
     return image;
   });
   original.alt = english ? 'Lab group photo' : '实验室合照';
-  images.push(original);
+
 
   const bar = document.createElement('div');
   bar.className = 'banner-caption cup-controls';
   const caption = document.createElement('span');
   caption.setAttribute('aria-live', 'polite');
-  let current = images.length - 1;
+  let current = -1;
   let request = 0;
 
   async function show(step) {
@@ -34,7 +34,7 @@
       next = (next + step + images.length) % images.length;
       const image = images[next];
       try {
-        if (image !== original) await image.decode();
+        await image.decode();
       } catch {
         if (ticket !== request) return;
         continue;
