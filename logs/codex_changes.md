@@ -287,3 +287,6 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 
 ## 2026-12-08 实验室合照标题宋体
 - assets/mit.css：仅中文合照2标题改用 SimSun 宋体，缺字库时回退至华文宋体或 Noto Serif CJK SC 等衬线字体。Chrome 1440 和 390 像素双语计算样式验证仅目标标题命中，未测真机。
+
+## 2026-12-08 统一轮播中文标题
+- assets/mit.css：按追加要求将宋体从合照标题扩至全部五张中文轮播标题。Chrome 1440 与 390 像素下中文 5/5、英文 0/5 命中；未测真机。
