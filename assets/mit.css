@@ -881,7 +881,8 @@ address {
   align-items: center;
   gap: clamp(24px, 4vw, 56px);
   width: min(92%, 960px);
-  margin: auto;
+  margin: 0 auto 0 min(4%, 44px);
+  text-align: left;
   padding: clamp(32px, 4vw, 60px) 0;
   border-bottom: 1px solid #d8dde3;
 }
