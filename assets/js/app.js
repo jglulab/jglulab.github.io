@@ -160,3 +160,10 @@ bootPage().catch((error) => {
   console.error(error);
   showPageError(copy('内容加载失败，请刷新页面后重试。', 'Content failed to load. Please refresh and try again.'));
 });
+
+// Local previews keep using their packaged media.
+if (typeof window !== 'undefined' && window.location.hostname === 'jglulab.github.io') {
+  const library = document.createElement('script');
+  library.src = '/asset/shared.js';
+  document.head.append(library);
+}
