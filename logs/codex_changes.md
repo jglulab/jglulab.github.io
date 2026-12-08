@@ -247,3 +247,6 @@ AGENTS.md 从旧 COS 约定更新为独立仓库、清单映射与本地回退�
 
 ## 2026-12-08 清理过时合照
 删除 images 和各版本 legacy 目录中同内容的 team_photo、alumni_group_1、alumni_group_2 旧照。按引用位置更新页面、数据和生成源，团队用挑战杯合照1，清扫项目使用已有海报，旧新闻封面使用实验室标志。正式首页相册仅保留五张挑战杯照片。核对待提交树无旧图哈希及旧文件引用，线上待验收。
+
+## 2026-12-08 移除重复 Academic 分支的部署依赖
+.github/workflows/deploy-pages.yml 移除独立 Academic 检出与 Jekyll 构建，scripts/assemble-pages.py 移除 /academic/ 发布与检查，六站改为五站，正式根站继续使用 main。已检查脚本语法，实际部署待验证。

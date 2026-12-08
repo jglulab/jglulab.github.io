@@ -13,7 +13,6 @@ for version in ('main', 'mit', 'mit-new', 'sjtu'):
             copytree(item, target / item.name)
         elif item.suffix in ('.html', '.css', '.js', '.xml', '.svg', '.txt') and item.name != 'test.html':
             copy2(item, target)
-copytree('academic/academic-site/_site', root / 'academic')
 copytree('spacelab/dist', root / 'spacelab')
 
 
@@ -36,16 +35,16 @@ class Links(HTMLParser):
                 raise FileNotFoundError((relative, value))
 
 
-for name in ('', 'academic', 'mit', 'mit-new', 'sjtu', 'spacelab'):
+for name in ('', 'mit', 'mit-new', 'sjtu', 'spacelab'):
     prefix = name + '/' if name else ''
-    english = 'en/index.html' if name in ('', 'academic') else 'index_en.html'
+    english = 'en/index.html' if not name else 'index_en.html'
     for entry in ('index.html', english):
         if not (root / prefix / entry).stat().st_size:
             raise ValueError(prefix + entry)
     for page in (root / prefix).rglob('*.html'):
         relative = page.relative_to(root).as_posix()
-        if not name and relative.split('/')[0] in ('academic', 'mit', 'mit-new', 'sjtu', 'spacelab'):
+        if not name and relative.split('/')[0] in ('mit', 'mit-new', 'sjtu', 'spacelab'):
             continue
         if page.name != 'test.html':
             Links().feed(page.read_text())
-print('Checked all six sites')
+print('Checked all five sites')
