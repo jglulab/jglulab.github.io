@@ -16,7 +16,7 @@ title: Team
 
 <div markdown="0" class="section-card">
 <div markdown="0" class="pi-card">
-<img src="{{ '/assets/legacy/images/team/卢俊国.jpg' | relative_url }}" class="pi-photo" alt="" loading="lazy">
+<img src="{{ '/assets/legacy/images/team/卢俊国教授.jpg' | relative_url }}" class="pi-photo" alt="" loading="lazy">
 <h3 class="pi-name">Junguo Lu</h3>
 <p class="team-info">Tenured Professor and PhD Supervisor</p>
 <a href="mailto:jglu@sjtu.edu.cn">jglu@sjtu.edu.cn</a>

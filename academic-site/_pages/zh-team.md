@@ -16,7 +16,7 @@ title: 团队成员
 
 <div markdown="0" class="section-card">
 <div markdown="0" class="pi-card">
-<img src="{{ '/assets/legacy/images/team/卢俊国.jpg' | relative_url }}" class="pi-photo" alt="" loading="lazy">
+<img src="{{ '/assets/legacy/images/team/卢俊国教授.jpg' | relative_url }}" class="pi-photo" alt="" loading="lazy">
 <h3 class="pi-name">卢俊国</h3>
 <p class="team-info">长聘教授、博士生导师</p>
 <a href="mailto:jglu@sjtu.edu.cn">jglu@sjtu.edu.cn</a>
