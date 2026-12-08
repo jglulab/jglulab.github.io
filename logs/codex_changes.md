@@ -265,3 +265,7 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 - 主站 academic-site/_includes/{head,header}.html 和已发布的 34 个中英文 index.html 将导航及标签页的模板 favicon.svg 替换为现有 assets/legacy/images/lab_logo_img.png，按原图比例显示。新版 MIT 的 mit 分支已用同一文件，无需改动。SpaceLab 在独立分支修改。
 - .github/workflows/deploy-pages.yml、scripts/assemble-pages.py 从五站改为三站。仅移除 mit-red-white-rebuild 对应的 /mit/ 和 sjtu-red-lab-redesign 对应的 /sjtu/，保留 main、mit 对应的 /mit-new/、spacelab-mvas。删除旧分支时保留本地工作目录和未提交文件。
 - 本地构建与三站链接检查通过。主站 34 页、新版 MIT 34 页和 SpaceLab 295 页的品牌图及标签页图标 SHA-256 均与原图 4bbe364c…ed23 一致。Chromium 320、390、1440 像素中英文首页共 18 项加载和尺寸检查通过。提交时远端删除和部署结果待核验，未做真机测试。
+
+## 2026-12-08 首页圆形头像换为实验室 Logo
+- index.html、en/index.html、academic-site/_config.yml、academic-site/_includes/sidebar.html、scripts/academic-migrate.py 同步替换头像，避免重新生成时恢复合照。140px 圆框由 cover 改为 contain，白底内边距 18px，避免裁切。
+- 已核对中英文头像路径、正文合照保留、共享与本地 Logo 字节一致，git diff --check 通过。未验证浏览器渲染、在线回退和部署。

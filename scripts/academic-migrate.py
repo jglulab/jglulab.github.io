@@ -25,7 +25,7 @@ site=read(R/'src/data/site.json'); join=read(R/'src/data/join.json'); team=read(
 for folder in ['_pages','_posts','_data','papers']:
  (S/folder).mkdir(exist_ok=True)
 shutil.copytree(R/'public/assets/legacy',S/'assets/legacy',dirs_exist_ok=True)
-cfg=yaml.safe_load((S/'_config.yml').read_text()); cfg.update(name='MVAS Lab',title=site['zh']['labName'],institution=site['zh']['department'],email=site['zh']['email'],photo='../assets/legacy/images/challenge-cup-2026.webp',description=site['zh']['tagline'],links={},lang='zh-CN',url='http://127.0.0.1:4000')
+cfg=yaml.safe_load((S/'_config.yml').read_text()); cfg.update(name='MVAS Lab',title=site['zh']['labName'],institution=site['zh']['department'],email=site['zh']['email'],photo='../assets/legacy/images/lab_logo_img.png',description=site['zh']['tagline'],links={},lang='zh-CN',url='http://127.0.0.1:4000')
 cfg['scholar']['last_name']=''; cfg['scholar']['first_name']=[]
 cfg['exclude']=list(dict.fromkeys(cfg['exclude']+['UPSTREAM.md','README-MVAS.md','migration-generated.json'])); (S/'_config.yml').write_text(yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False))
 nav=['about','publications','talks','research','software','team','teaching','blog']; zh=['关于我们','论文成果','学术报告','研究项目','开源软件','团队成员','教学','博客']

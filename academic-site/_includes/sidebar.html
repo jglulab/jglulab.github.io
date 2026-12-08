@@ -1,7 +1,7 @@
 {% assign ui = site.data.i18n[page.locale] | default: site.data.i18n.zh %}
 <div class="profile-card">
 <a href="{{ '/about/' | prepend: ui.prefix | relative_url }}">
-<img src="{{ site.photo | prepend: '/images/' | relative_url }}" class="profile-photo" alt="{{ site.name }}" width="140" height="140" fetchpriority="high">
+<img src="{{ site.photo | prepend: '/images/' | relative_url }}" class="profile-photo" style="object-fit:contain;padding:18px;box-sizing:border-box;background:white" alt="{{ site.name }}" width="140" height="140" fetchpriority="high">
 </a>
 <p class="profile-name">{{ site.name }}</p>
 <p class="profile-title">{{ ui.title }}</p>
