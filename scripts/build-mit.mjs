@@ -109,12 +109,12 @@ for (const lang of ["zh", "en"]) {
 <button class="prev" aria-label="${t("上一个", "Previous")}"></button><button class="next" aria-label="${t("下一个", "Next")}"></button>
 <div class="dots">${slides.map((p, i) => `<button aria-label="${p.title}" aria-pressed="${!i}"></button>`).join("")}</div>
 <button class="pause" aria-label="${t("暂停或继续播放", "Pause or play")}" aria-pressed="false">Ⅱ</button></section>
+<section class="award" id="lu-elsevier-2025">
+<a href="ROOT/posters/lu-elsevier-2025.png"><img width="960" height="1639" loading="lazy" src="ROOT/posters/lu-elsevier-2025.png" alt="Junguo Lu · Elsevier 2025"/></a>
+<div><p>${t("2025 · 控制科学与工程", "2025 · Control Science and Engineering")}</p><h2>${t("卢俊国教授连续十年入选爱思唯尔“中国高被引学者”榜单", "Prof. Junguo Lu named a Highly Cited Chinese Researcher by Elsevier for ten consecutive years")}</h2><a href="https://mp.weixin.qq.com/s/w2corZSSD8DJ8KGdBv1_SA">${t("阅读原文 ↗", "Read the announcement ↗")}</a></div></section>
 <section class="intro"><h2>${t("想加入我们的研究吗？", "Interested in working with us?")}</h2>${bar}
 <div class="copy"><p>${site.labName} · ${site.department}</p><p>${site.tagline}</p>${intro}</div>
 <a class="cta" href="BASE/join/">${learn}</a></section>
-<section id="lu-elsevier-2025" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2rem;padding:3rem 5%;margin:auto;max-width:1040px">
-<a href="ROOT/posters/lu-elsevier-2025.png"><img width="960" height="1639" loading="lazy" src="ROOT/posters/lu-elsevier-2025.png" alt="Junguo Lu · Elsevier 2025" style="width:min(210px,60vw);height:auto;display:block"/></a>
-<div style="flex:1 1 320px"><p>${t("2025 · 控制科学与工程", "2025 · Control Science and Engineering")}</p><h2 style="font-size:clamp(21px,2vw,32px);line-height:1.5;margin:1rem 0">${t("卢俊国教授连续十年入选爱思唯尔“中国高被引学者”榜单", "Prof. Junguo Lu named a Highly Cited Chinese Researcher by Elsevier for ten consecutive years")}</h2><a style="text-decoration:underline" href="https://mp.weixin.qq.com/s/w2corZSSD8DJ8KGdBv1_SA">${t("阅读原文 ↗", "Read the announcement ↗")}</a></div></section>
 `,
   );
   const hero = (

@@ -241,8 +241,8 @@ footer img {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 38px;
-  opacity: 0.45;
+  width: 76px;
+  opacity: 0.78;
 }
 .prev:hover,
 .next:hover {
@@ -260,8 +260,10 @@ footer img {
 .next:after {
   content: "";
   display: inline-block;
-  border: 8px solid transparent;
+  border: 16px solid transparent;
+  border-left: 0;
   border-right-color: white;
+  filter: drop-shadow(0 1px 4px #0009);
 }
 .dots {
   position: absolute;
@@ -871,4 +873,44 @@ address {
   height: auto;
   padding-block: 1rem 2rem;
   background: linear-gradient(transparent, #000b);
+}
+
+.award {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  width: min(92%, 960px);
+  margin: auto;
+  padding: clamp(32px, 4vw, 60px) 0;
+  border-bottom: 1px solid #d8dde3;
+}
+.award img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 3px 14px #1724391c;
+}
+.award p {
+  color: #536479;
+  font: 600 1rem/1.45 var(--display);
+  letter-spacing: .04em;
+}
+.award h2 {
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1.45;
+  text-wrap: balance;
+  margin: .5em 0 .65em;
+}
+.award div a {
+  color: #125fa5;
+  font-weight: 500;
+  padding-block: 8px;
+}
+.award div a:hover { text-decoration: underline; }
+@media (max-width: 768px) {
+  .prev, .next { width: 54px; }
+  .prev:after, .next:after { border-width: 12px 12px 12px 0; }
+  .award { grid-template-columns: 88px minmax(0, 1fr); gap: 16px; }
+  .award h2 { font-size: 18px; }
+  .award p { font-size: 13px; letter-spacing: normal; }
 }
