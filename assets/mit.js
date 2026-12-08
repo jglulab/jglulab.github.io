@@ -15,6 +15,12 @@ if (location.hostname === "jglulab.github.io") {
   }
 }
 const menu = one(".menu");
+const homepage = one(".home header");
+if (homepage) {
+  homepage.querySelector("nav").addEventListener("click", e => {
+    if (e.target.closest("a")) setMenu(false);
+  });
+}
 function setMenu(open) {
   menu.setAttribute("aria-expanded", open);
   one("nav").classList.toggle("open", open);
@@ -31,6 +37,7 @@ document.addEventListener("keydown", (e) => {
 });
 function updateTop() {
   one(".up").hidden = scrollY < 500;
+  homepage?.classList.toggle("scrolled", scrollY > 40);
 }
 addEventListener("scroll", updateTop, { passive: true });
 updateTop();
@@ -39,7 +46,8 @@ const reel = one(".carousel");
 if (reel) {
   const slides = all(".slide"),
     dots = all(".dots button"),
-    track = one(".track"),
+    controls = one(".reel-controls"),
+    current = one(".count span"),
     pause = one(".pause");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let selected = 0,
@@ -60,22 +68,14 @@ if (reel) {
       timer = setInterval(() => go(selected + 1), 5000);
     }
   }
-  // Place the two transitioning slides first, regardless of the total count.
   function go(index) {
     const next = (index + slides.length) % slides.length;
-    const direction = next === (selected + 1) % slides.length ? 1 : -1;
     if (next === selected) return;
     slides.forEach((slide, i) => {
-      slide.style.order =
-        i === selected ? 0 : i === next ? direction : 2;
       slide.inert = i !== next;
       dots[i].setAttribute("aria-pressed", i === next);
     });
-    track.style.transition = "none";
-    track.style.transform = direction > 0 ? "translateX(0)" : "translateX(-100%)";
-    track.getBoundingClientRect();
-    track.style.transition = "";
-    track.style.transform = direction > 0 ? "translateX(-100%)" : "translateX(0)";
+    current.textContent = next + 1;
     selected = next;
     schedule();
   }
@@ -86,14 +86,21 @@ if (reel) {
     paused = !paused;
     schedule();
   };
-  reel.onmouseenter = () => {
+  controls.onmouseenter = () => {
     hover = matchMedia("(hover:hover)").matches;
     schedule();
   };
-  reel.onmouseleave = () => {
+  controls.onmouseleave = () => {
     hover = false;
     schedule();
   };
+  // Keep the broad side targets without covering the caption or navigation.
+  reel.addEventListener("click", e => {
+    if (!e.target.closest(".slide img") || e.detail === 0) return;
+    const edge = reel.clientWidth <= 768 ? 54 : 76;
+    if (e.clientX < edge) go(selected - 1);
+    else if (e.clientX > reel.clientWidth - edge) go(selected + 1);
+  });
   reel.onfocusin = schedule;
   reel.onfocusout = () => setTimeout(schedule);
   reel.onkeydown = (e) => {

@@ -56,6 +56,9 @@ for (const lang of ["zh", "en"]) {
     const link = (k) =>
       `<a href="${base}${url(k)}"${section === k ? ' aria-current="page"' : ""}>${labels[k]}</a>`;
     const other = root + (en ? "" : "en/") + url(path);
+    const version = path ? "" : "?v=20261208-home";
+    const homeNav = ["", "about", "team", "research", "publications", "news", "join"];
+    const contact = t("联系我们", "Contact");
     const output = `<!doctype html>
 <html lang="${t("zh-CN", "en")}">
 <head>
@@ -64,17 +67,21 @@ for (const lang of ["zh", "en"]) {
 <meta name="description" content="${esc(site.labName + " · " + site.tagline)}">
 <link rel="alternate" hreflang="${t("en", "zh-CN")}" href="${other}">
 <link rel="icon" href="${root}images/lab_logo_img.png">
-<link rel="stylesheet" href="${root}assets/mit.css"><script defer src="${root}assets/mit.js"></script>
+<link rel="stylesheet" href="${root}assets/mit.css${version}"><script defer src="${root}assets/mit.js${version}"></script>
 </head>
-<body class="${section || "home"}">
-<header id="top"><div class="toolbar">
+<body class="${section || "home"}"${path ? "" : ' id="top"'}>
+<header${path ? ' id="top"' : ""}><div class="toolbar">
 <a class="brand" href="${base}"><img src="${root}images/lab_logo_img.png" alt=""><span><strong>SJTU <b>MVAS</b></strong><span class="full-name">${site.labName}</span><span class="short-name">${t("机器视觉与自主系统实验室","MVAS Lab")}</span></span></a>
-<nav id="nav" aria-label="${t("主导航", "Main navigation")}">${main.map(link).join("")}</nav>
+${path ? `<nav id="nav" aria-label="${t("主导航", "Main navigation")}">${main.map(link).join("")}</nav>` : `<div class="utility"><a href="${site.university.url}">${site.university.name}</a><a href="#contact">${contact}</a></div>
+<nav id="nav" aria-label="${t("主导航", "Main navigation")}">
+<div class="primary">${homeNav.map(link).join("")}</div>
+<div class="more">${Object.keys(labels).filter(k => !homeNav.includes(k)).map(link).join("")}<a href="#contact">${contact}</a></div>
+</nav>`}
 <a class="lang" href="${other}" lang="${t("en", "zh-CN")}">${t("EN", "中文")}</a>
-<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="${t("菜单", "Menu")}">☰</button>
+<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="${t("菜单", "Menu")}">${path ? "☰" : '<span aria-hidden="true"></span>'}</button>
 </div></header>
 <main>${body.replaceAll("ROOT/", root).replaceAll("BASE/", base)}</main>
-<footer><img loading="lazy" src="${root}images/map3D.jpeg" alt="">
+<footer${path ? "" : ' id="contact"'}><img loading="lazy" src="${root}images/map3D.jpeg" alt="">
 <h2>${t("联系方式", "Contact")}</h2>
 <address><div><a href="${site.university.url}">${site.university.name}</a><br>${site.department}<br>${site.address}</div>
 <div>MVAS Lab<br>${email(site.email)}</div></address>
@@ -103,16 +110,23 @@ for (const lang of ["zh", "en"]) {
       .map(
         (p, i) => `<article class="slide" ${i ? "inert" : ""}>
 <img ${p.photo ? `data-photo="${p.photo}" ` : ""}src="ROOT/${p.cover}" alt="${p.title}" fetchpriority="${i ? "low" : "high"}">
-<div class="caption"><h1>${p.title}</h1>${p.photo ? "" : `<a class="cta" href="${projectURL(p)}">${learn}</a>`}</div></article>`,
+<div class="caption"><h1>${p.title}</h1>${p.photo ? "" : `<a class="project-link" href="${projectURL(p)}">${learn} <span aria-hidden="true">→</span></a>`}</div></article>`,
       )
       .join("\n")}</div>
-<button class="prev" aria-label="${t("上一个", "Previous")}"></button><button class="next" aria-label="${t("下一个", "Next")}"></button>
+<div class="reel-controls">
 <div class="dots">${slides.map((p, i) => `<button aria-label="${p.title}" aria-pressed="${!i}"></button>`).join("")}</div>
-<button class="pause" aria-label="${t("暂停或继续播放", "Pause or play")}" aria-pressed="false">Ⅱ</button></section>
-<section class="award" id="lu-elsevier-2025">
+<button class="prev" aria-label="${t("上一个", "Previous")}"></button><button class="next" aria-label="${t("下一个", "Next")}"></button>
+<div class="count" aria-hidden="true"><span>1</span> / ${slides.length}</div>
+<button class="pause" aria-label="${t("暂停或继续播放", "Pause or play")}" aria-pressed="false">Ⅱ</button></div></section>
+<section class="bulletin" aria-labelledby="headlines">
+<h2 id="headlines">${labels.news}</h2>
+<div class="headlines">
+<article class="award" id="lu-elsevier-2025">
 <a href="ROOT/posters/lu-elsevier-2025.png"><img width="960" height="1639" loading="lazy" src="ROOT/posters/lu-elsevier-2025.png" alt="Junguo Lu · Elsevier 2025"/></a>
-<div><p>${t("2025 · 控制科学与工程", "2025 · Control Science and Engineering")}</p><h2>${t("卢俊国教授连续十年入选爱思唯尔“中国高被引学者”榜单", "Prof. Junguo Lu named a Highly Cited Chinese Researcher by Elsevier for ten consecutive years")}</h2><a href="https://mp.weixin.qq.com/s/w2corZSSD8DJ8KGdBv1_SA">${t("阅读原文 ↗", "Read the announcement ↗")}</a></div></section>
-<section class="intro"><h2>${t("想加入我们的研究吗？", "Interested in working with us?")}</h2>${bar}
+<div><p>${t("2025 · 控制科学与工程", "2025 · Control Science and Engineering")}</p><h3>${t("卢俊国教授连续十年入选爱思唯尔“中国高被引学者”榜单", "Prof. Junguo Lu named a Highly Cited Chinese Researcher by Elsevier for ten consecutive years")}</h3><a href="https://mp.weixin.qq.com/s/w2corZSSD8DJ8KGdBv1_SA">${t("阅读原文 ↗", "Read the announcement ↗")}</a></div></article>
+<div class="dispatches">${news.slice(0, 3).map(n => `<a href="BASE/news/${n.slug}/"><time datetime="${n.date}">${n.date.replaceAll("-", ".")}</time>${esc(n.title)}</a>`).join("")}
+<a class="archive" href="BASE/news/">${t("更多动态", "All news")} →</a></div></div></section>
+<section class="intro"><h2>${t("想加入我们的研究吗？", "Interested in working with us?")}</h2>
 <div class="copy"><p>${site.labName} · ${site.department}</p><p>${site.tagline}</p>${intro}</div>
 <a class="cta" href="BASE/join/">${learn}</a></section>
 `,
