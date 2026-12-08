@@ -1,4 +1,4 @@
-name: Deploy five sites
+name: Deploy three sites
 on:
   push:
     branches: [main]
@@ -20,11 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with: {ref: main, path: main, persist-credentials: false}
       - uses: actions/checkout@v4
-        with: {ref: mit-red-white-rebuild, path: mit, persist-credentials: false}
-      - uses: actions/checkout@v4
         with: {ref: mit, path: mit-new, persist-credentials: false}
-      - uses: actions/checkout@v4
-        with: {ref: sjtu-red-lab-redesign, path: sjtu, persist-credentials: false}
       - uses: actions/checkout@v4
         with: {ref: spacelab-mvas, path: spacelab, persist-credentials: false}
       - uses: actions/setup-node@v4

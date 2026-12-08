@@ -259,3 +259,9 @@ AGENTS.md 从旧 COS 约定更新为独立仓库、清单映射与本地回退�
 
 ## 2026-12-08 卢俊国教授连续十年入选高被引学者
 posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页荣誉展示或对应共享映射，使用用户海报的 AI 重绘版及原文链接，避免二维码失真。已核对图片字节一致，线上效果待部署验证。
+
+## 2026-12-08 统一原有实验室标志，撤下老版 MIT 和交大红版
+
+- 主站 academic-site/_includes/{head,header}.html 和已发布的 34 个中英文 index.html 将导航及标签页的模板 favicon.svg 替换为现有 assets/legacy/images/lab_logo_img.png，按原图比例显示。新版 MIT 的 mit 分支已用同一文件，无需改动。SpaceLab 在独立分支修改。
+- .github/workflows/deploy-pages.yml、scripts/assemble-pages.py 从五站改为三站。仅移除 mit-red-white-rebuild 对应的 /mit/ 和 sjtu-red-lab-redesign 对应的 /sjtu/，保留 main、mit 对应的 /mit-new/、spacelab-mvas。删除旧分支时保留本地工作目录和未提交文件。
+- 本地构建与三站链接检查通过。主站 34 页、新版 MIT 34 页和 SpaceLab 295 页的品牌图及标签页图标 SHA-256 均与原图 4bbe364c…ed23 一致。Chromium 320、390、1440 像素中英文首页共 18 项加载和尺寸检查通过。提交时远端删除和部署结果待核验，未做真机测试。
