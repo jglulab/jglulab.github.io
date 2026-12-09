@@ -28,7 +28,7 @@ shutil.copytree(R/'public/assets/legacy',S/'assets/legacy',dirs_exist_ok=True)
 cfg=yaml.safe_load((S/'_config.yml').read_text()); cfg.update(name='MVAS Lab',title=site['zh']['labName'],institution=site['zh']['department'],email=site['zh']['email'],photo='../assets/legacy/images/lab_logo_img.png',description=site['zh']['tagline'],links={},lang='zh-CN',url='http://127.0.0.1:4000')
 cfg['scholar']['last_name']=''; cfg['scholar']['first_name']=[]
 cfg['exclude']=list(dict.fromkeys(cfg['exclude']+['UPSTREAM.md','README-MVAS.md','migration-generated.json'])); (S/'_config.yml').write_text(yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False))
-nav=['about','publications','talks','research','team','teaching','blog']; zh=['关于我们','论文成果','学术报告','研究项目','团队成员','教学','博客']
+nav=['about','publications','talks','research','team']; zh=['关于我们','论文成果','学术报告','研究项目','团队成员']
 i18n={}
 for lang in ['zh','en']:
  prefix='' if lang=='zh' else '/en'; t=lambda a,b: a if lang=='zh' else b

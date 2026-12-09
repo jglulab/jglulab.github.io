@@ -21,10 +21,6 @@ zh:
     label: 研究项目
   - name: team
     label: 团队成员
-  - name: teaching
-    label: 教学
-  - name: blog
-    label: 博客
   newsitems:
   - date: '2025'
     headline: 卢俊国教授连续十年入选爱思唯尔“中国高被引学者”榜单
@@ -61,10 +57,6 @@ en:
     label: Research
   - name: team
     label: Team
-  - name: teaching
-    label: Teaching
-  - name: blog
-    label: Blog
   newsitems:
   - date: '2025'
     headline: Prof. Junguo Lu named a Highly Cited Chinese Researcher by Elsevier for ten consecutive years

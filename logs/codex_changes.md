@@ -288,3 +288,6 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 ## 2026-12-09 分开发布两版 MIT 网站
 - .github/workflows/deploy-pages.yml 和 scripts/assemble-pages.py 分别从 mit-old、mit-new 分支组装同名子目录，并检查中英文页面及相对路径。旧版工作树从 1b7e492 创建，新版从含合影原图的 6b93428 创建。
 - 核对两个远端分支及本地工作树指向，保留旧版提交原貌。发布验证由 GitHub Pages 工作流执行，本次未在实体手机上测试。
+
+## 2026-12-09 移除教学和博客导航项
+按要求从主站中英文共享折叠菜单移除 teaching 和 blog。同步 academic-site/_data/i18n.yml、scripts/academic-migrate.py 的导航生成列表和 34 个发布 HTML。逐页解析导航，确认仅移除指定两个链接，语言切换及其他导航的目标和顺序一致，栏目页面保留。线上待验收。
