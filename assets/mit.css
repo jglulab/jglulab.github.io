@@ -1135,7 +1135,7 @@ footer a:hover { text-decoration: underline; }
 /* Keep the member directory filters in a single desktop row. */
 .team .controls {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.6fr);
+  grid-template-columns: auto auto auto minmax(0, 1fr);
   align-items: center;
   gap: 8px 20px;
   padding: 8px 16px;
@@ -1150,6 +1150,12 @@ footer a:hover { text-decoration: underline; }
   margin: 0;
   font-size: .875rem;
 }
+@media (min-width: 769px) {
+  .team .controls label { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; }
+  .team .controls .search { padding-left: 0; }
+  .team .search input { padding-left: 10px; }
+  .team .search::before, .team .search::after { display: none; }
+}
 .team .controls select { min-width: 0; }
 .team .search:before { bottom: 15px; }
 .team .search:after { bottom: 14px; }
@@ -1157,7 +1163,16 @@ footer a:hover { text-decoration: underline; }
 
 @media (max-width: 768px) {
   .team .filters .toggle { min-height: 44px; padding: 8px 16px; }
-  .team .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+  .team .filters:has(.toggle[aria-expanded="true"]) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 6px 8px;
+    padding: 8px;
+  }
+  .team .toggle[aria-expanded="true"] { padding: 4px; font-size: 1rem; }
+  .team .toggle[aria-expanded="true"]::after { float: none; margin-left: 2px; }
+  .team .toggle[aria-expanded="true"] + .controls { display: contents; }
   .team .controls .search { grid-column: 1 / -1; }
   .team .toggle[aria-expanded="false"] + .controls { display: none; }
 }

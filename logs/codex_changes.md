@@ -333,3 +333,7 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 ## 2026-12-09 导航固定改为可选
 - scripts/build-mit.mjs 和生成的中英文内容页在右上角菜单中加入“固定导航栏”开关。assets/mit.css 将带封面的默认 fixed 改为 absolute，纯文字页默认 sticky 改为 relative；开启时恢复固定定位及锚点偏移。
 - assets/mit.js 默认关闭，使用新版专属本地存储键记住选择。Chrome 在 390px 和 1440px 宽度实测首页、团队页和英文关于页，默认滚动后导航完全离开视口；手动开启后在顶部固定，跨语言及页面可保留选择，关闭并刷新后仍关闭。未测实体手机。
+
+## 2026-12-09 将团队筛选标题与状态、排序并排
+- assets/mit.css 将手机展开按钮放在状态和排序左侧，搜索独占下一行；桌面将字段标签和输入框并排，压低整行高度。scripts/build-mit.mjs、team/index.html 和 en/team/index.html 更新团队页资源版本。
+- Chrome 中英文测试：1440px 和 769px 宽度下由 80px 降至 59px；390px 展开后由 183px 降至 139px；320px 中文为 139px，英文为 157px。状态筛选、排序选择、搜索与折叠操作通过，未测实体手机。
