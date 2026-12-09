@@ -1,0 +1,91 @@
+/* Home edition: lead photograph, project spread, then the publication and news indices. */
+.home-hero {
+  padding-block: clamp(2.25rem, 4vw, 4rem);
+}
+.home-hero__copy > .eyebrow {
+  margin-bottom: 1.15rem;
+  letter-spacing: .13em;
+}
+.home-hero h1 {
+  line-height: 1.2;
+}
+.lab-name-ending { display: inline-block; }
+.home-hero__context {
+  max-width: 32em;
+  margin-top: .55rem;
+  font-size: .8125rem;
+}
+body[data-lang="en"] .home-hero h1 {
+  max-width: 16ch;
+  line-height: 1.08;
+}
+#featured-projects {
+  padding-block: clamp(2.5rem, 4.5vw, 4.25rem);
+}
+#featured-projects .section-heading {
+  align-items: end;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+#featured-projects .section-heading > p { padding: 0; }
+#featured-projects .project-card__media {
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+#featured-projects .project-card:first-child h3 {
+  font-size: clamp(1.375rem, 2.15vw, 2rem);
+}
+.home-paper {
+  display: grid;
+  grid-template-columns: 3.3rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+}
+.home-paper__year, .news-item time {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+}
+.home-paper__year { font-size: .875rem; font-weight: 700; }
+.home-paper__venue { color: var(--color-muted); margin: .45rem 0 0; font-size: .875rem; }
+#latest-news .news-item { padding-block: 1.25rem; }
+#latest-news .news-item:first-child { padding-top: 0; }
+
+@media (min-width: 48rem) {
+  #featured-projects .project-grid {
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    row-gap: 1.75rem;
+  }
+  #featured-projects .project-card:first-child {
+    grid-row: span 2;
+    border-right: 1px solid var(--color-line);
+    padding-right: clamp(1.5rem, 3vw, 3rem);
+  }
+  #featured-projects .project-card:not(:first-child) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(.875rem, 1.5vw, 1.5rem);
+  }
+  #featured-projects .project-card:nth-child(n + 3) {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+  #featured-projects .project-card:not(:first-child) .project-card__body { padding: 0; }
+  #featured-projects .project-card:not(:first-child) img { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 47.99rem) {
+  .home-hero { gap: 1.4rem; }
+  .home-paper { grid-template-columns: 1fr; gap: .35rem; }
+  #featured-projects .project-card + .project-card {
+    border-top: 1px solid var(--color-line);
+    padding-top: 1.5rem;
+  }
+}
+
+/* Give the Chinese research introduction the space its sentence needs. */
+@media (min-width: 60.01rem) {
+  body[data-lang="zh"] #featured-projects .section-heading {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+}

@@ -845,8 +845,6 @@
 .home-papers-list { margin: 0; padding: 0; list-style: none; }
 .home-paper { padding: 1.2rem 0; border-top: 1px solid var(--color-line); }
 .home-paper:last-child { padding-bottom: 0; }
-.home-paper__meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: 0 0 .5rem; font-size: .8125rem; line-height: 1.6; color: var(--color-muted); }
-.home-paper__meta span:first-child { color: var(--color-accent); font-weight: 600; }
 .home-paper h3 { max-inline-size: min(100%, 68ch); margin: 0; font-family: var(--font-body); font-size: 1.1875rem; font-weight: 600; line-height: 1.4; }
 .home-paper h3 a { color: var(--color-text); text-decoration: none; }
 .home-paper h3 a:hover { color: var(--color-accent); text-decoration: underline; }
@@ -1094,4 +1092,85 @@ body[data-lang="en"] .site-identity__name { max-width: 24em; font-size: .86rem; 
   #research-list .project-card__media img { aspect-ratio: 2 / 1; }
   #research-list .project-card h3 { font-size: 1.65rem; }
   .join-grid { grid-template-columns: 1.15fr 1fr 1fr; align-items: start; border-top: 0; }
+}
+
+/* Inside pages carry the image-led research edition into the directory and catalogue. */
+#research-list .project-card__media img {
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: var(--color-paper);
+}
+#research-list .project-card__body { max-width: 38rem; }
+#research-list .tag-list {
+  margin-top: 1.15rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--color-line);
+}
+.project-detail {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.7rem, 4vw, 3rem);
+}
+.project-detail video, .project-detail > div > img {
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
+  background: var(--color-paper);
+}
+.project-facts h2 {
+  color: var(--color-accent-strong);
+  margin-bottom: .6rem;
+}
+.publications-page .publication-year {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+.publications-page .publication-card h3 { max-inline-size: 65ch; }
+.publications-page .publication-card p { max-inline-size: 80ch; color: var(--color-muted); }
+.publications-page .publication-card p + p { color: var(--color-text); font-weight: 600; }
+.person-portrait img { filter: none; }
+#people-list .people-section:has(.people-grid:empty) { display: none; }
+.join-grid .join-contact {
+  border-top: 3px solid var(--color-accent);
+}
+.join-grid section:not(.join-contact) {
+  border-top: 1px solid var(--color-line);
+  border-bottom: 0;
+}
+.join-contact a { overflow-wrap: anywhere; }
+.join-grid li::marker { color: var(--color-accent); }
+
+@media (min-width: 60.01rem) {
+  #research-list .project-card {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+  .project-facts {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 2.25rem;
+  }
+  .project-facts section {
+    border-top: 1px solid var(--color-line);
+    padding-top: 1rem;
+    border-bottom: 0;
+  }
+  .project-facts > .project-links { grid-column: 1 / -1; }
+  .publications-page .publication-card {
+    grid-template-columns: clamp(6rem, 12vw, 10rem) minmax(0, 1fr);
+  }
+  #people-list .people-section {
+    display: grid;
+    grid-template-columns: minmax(9rem, 1fr) minmax(0, 5fr);
+    gap: 2rem;
+    align-items: start;
+    border-top: 1px solid var(--color-line);
+    padding-top: 1.5rem;
+  }
+  #people-list .people-section:has(.people-grid:empty) { display: none; }
+  #people-list .people-section h2 { border: 0; color: var(--color-accent-strong); }
+  #people-list .people-grid { margin-top: 0; }
+}
+@media (max-width: 47.99rem) {
+  .project-detail video, .project-detail > div > img { aspect-ratio: 4 / 3; }
+  .publications-page .publication-year { font-size: 1rem; }
 }
