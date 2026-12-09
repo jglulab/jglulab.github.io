@@ -149,48 +149,6 @@ if (reel) {
   document.addEventListener("visibilitychange", schedule);
   schedule();
 }
-const toggle = one(".toggle");
-if (toggle) {
-  toggle.onclick = () =>
-    toggle.setAttribute(
-      "aria-expanded",
-      toggle.getAttribute("aria-expanded") === "false",
-    );
-  const items = all(".item"),
-    controls = one(".controls"),
-    search = one("input[type=search]");
-  const entries = items.map((item) => [item, item.textContent.toLowerCase()]);
-  const filters = all("select:not([name=sort])");
-  function refine() {
-    const q = search.value.trim().toLowerCase();
-    for (const [item, text] of entries) {
-      item.hidden =
-        !text.includes(q) ||
-        filters.some((f) => f.value && item.dataset[f.name] !== f.value);
-    }
-    for (const section of all(".group")) {
-      section.hidden = !section.querySelector(".item:not([hidden])");
-    }
-    one(".empty").hidden = items.some((item) => !item.hidden);
-  }
-  controls.oninput = refine;
-  const sort = one("[name=sort]");
-  if (sort)
-    sort.onchange = () => {
-      const key = sort.value.replace("-", ""),
-        sign = sort.value.startsWith("-") ? -1 : 1;
-      for (const group of all(".members")) {
-        const list = [...group.children];
-        list.sort((a, b) =>
-          key
-            ? sign * a.dataset[key].localeCompare(b.dataset[key])
-            : a.dataset.index - b.dataset.index,
-        );
-        group.append(...list);
-      }
-    };
-  refine();
-}
 function showPaper() {
   const paper = document.getElementById(location.hash.slice(1));
   if (paper?.matches(".paper")) paper.querySelector("details").open = true;

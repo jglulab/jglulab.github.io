@@ -349,3 +349,7 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 ## 2026-12-09 移除团队页筛选栏
 - scripts/build-mit.mjs、team/index.html、en/team/index.html 移除成员状态、排序、搜索和筛选按钮，将封面向下箭头的目标移至首个成员分组。assets/mit.css 保留封面到名单的 20px 顶部留白。
 - Chrome 在 390px 与 1440px 检查中英文页面，筛选控件数量为零，34 名成员姓名与顺序同修改前一致，点击箭头可定位到名单。未测实体手机。
+
+## 2026-12-09 移除研究项目和论文成果筛选栏
+- scripts/build-mit.mjs 和中英文 research/index.html、publications/index.html 移除搜索、年份、类型、筛选标题及空结果提示，封面向下箭头改为定位实际列表。assets/mit.js 移除已无调用的筛选和成员排序逻辑。
+- Chrome 在 390px、1440px 的中英文页面确认筛选控件数为零；每种语言显示 3 个项目和 242 篇论文，封面箭头、打开项目和展开论文详情均通过。未测实体手机。

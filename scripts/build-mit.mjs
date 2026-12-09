@@ -56,7 +56,7 @@ for (const lang of ["zh", "en"]) {
     const link = (k) =>
       `<a href="${base}${url(k)}"${section === k ? ' aria-current="page"' : ""}>${labels[k]}</a>`;
     const other = root + (en ? "" : "en/") + url(path);
-    const version = path === "team" ? "?v=20261209-members" : ["research", "publications"].includes(path) ? "?v=20261209-directory-filters" : "?v=20261209-pin";
+    const version = path === "team" ? "?v=20261209-members" : ["research", "publications"].includes(path) ? "?v=20261209-lists" : "?v=20261209-pin";
     const primaryNav = ["", "about", "team", "research", "publications", "news", "join"];
     const contact = t("联系我们", "Contact");
     const output = `<!doctype html>
@@ -138,18 +138,6 @@ for (const lang of ["zh", "en"]) {
     img,
   ) => `<section class="hero"><img src="ROOT/${img}" alt=""><div><h1>${esc(title)}</h1>${bar}</div>
 <p>${esc(text)}</p><a href="#results" aria-label="${t("浏览内容", "Explore")}"></a></section>`;
-  const refine = t("筛选结果", "Refine Results"),
-    search = t("搜索", "Search");
-  function select(label, key, options) {
-    return `<label>${label}<select name="${key}">${Object.entries(options)
-      .map(([v, name]) => `<option value="${v}">${name}</option>`)
-      .join("")}</select></label>`;
-  }
-  function filters(fields = "") {
-    return `<section id="results" class="filters"><button class="toggle" aria-expanded="false">${refine}</button>
-<div class="controls"><h2>${refine}</h2>${fields}<label class="search">${fields ? search : ""}<input type="search" aria-label="${search}" placeholder="${search}…"></label></div></section>
-<p class="empty" role="status" hidden>${t("没有匹配项，请调整筛选条件。", "No matches. Try changing your filters.")}</p>`;
-  }
   page(
     "research",
     hero(
@@ -160,8 +148,7 @@ for (const lang of ["zh", "en"]) {
       ),
       projects[1].cover,
     ) +
-      filters() +
-      `<section class="rows">${projects
+      `<section class="rows" id="results">${projects
         .map(
           (p) => `<article class="project item">
 <a href="${projectURL(p)}"><img src="ROOT/${p.cover}" alt="${p.title}"></a>
@@ -183,7 +170,6 @@ ${p.slug === "auto-sweeper" ? `<a href="BASE/publications/#paper-1">${sources[0]
       p.title,
     );
   }
-  const all = t("全部", "All");
   const groups = [...new Set(people.map((p) => p.group))];
   page(
     "team",
@@ -229,13 +215,6 @@ ${p.email ? email(p.email) : ""}${["homepage", "scholar", "github"]
     seen.add(id);
     return true;
   });
-  const years = [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a);
-  const year = `<label>${t("年份", "Year")}<select name="year"><option value="">${all}</option>${years.map((y) => `<option>${y}</option>`).join("")}</select></label>`;
-  const types = select(t("出版类型", "Publication Type"), "type", {
-    "": all,
-    journal: t("期刊", "Journal"),
-    conference: t("会议", "Conference"),
-  });
   page(
     "publications",
     hero(
@@ -246,8 +225,7 @@ ${p.email ? email(p.email) : ""}${["homepage", "scholar", "github"]
       ),
       "posters/marine_navigation.png",
     ) +
-      filters(year + types) +
-      `<section class="rows">${papers
+      `<section class="rows" id="results">${papers
         .map((p, i) => {
           const kind =
             /conference|symposium|workshop|proceedings of the \d|congress|annual meeting|会议/i.test(
