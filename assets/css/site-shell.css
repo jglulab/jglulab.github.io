@@ -1022,7 +1022,14 @@ body[data-lang="en"] .site-identity__name { max-width: 24em; font-size: .86rem; 
 }
 
 .hero-gallery__image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--color-paper); }
-.hero-gallery__bar, .hero-gallery__controls { display: flex; align-items: center; gap: .6rem; }
-.hero-gallery__bar { justify-content: space-between; flex-wrap: wrap; margin-top: .65rem; }
-.hero-gallery__controls button { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: .2rem; min-width: 44px; min-height: 44px; cursor: pointer; font: inherit; }
-.hero-gallery [hidden] { display: none; }
+.hero-gallery { position: relative; }
+.hero-gallery [data-story] { display: block; }
+.hero-gallery button {
+  position: absolute; top: 0; bottom: 0; width: clamp(44px, 7%, 64px);
+  border: 0; padding: 0; cursor: pointer; color: white; font: 32px/1 sans-serif;
+  background: rgb(0 0 0 / 14%); text-shadow: 0 1px 4px #333;
+}
+.hero-gallery [data-prev] { left: 0; }
+.hero-gallery [data-next] { right: 0; }
+.hero-gallery button:hover, .hero-gallery button:focus-visible { background: rgb(0 0 0 / 32%); }
+.hero-gallery button:focus-visible { outline: 2px solid white; outline-offset: -4px; }

@@ -57,9 +57,9 @@ async function renderHome() {
   const papersHref = `${rootPath()}htmls/publications_${language()}.html`;
   const latestPapers = publications.slice(0, 2);
   main().innerHTML = `<section class="home-hero page-wrap"><div class="home-hero__copy"><p class="eyebrow">${escape(site.shortName)}</p><h1>${escape(site.labName)}</h1><p class="home-hero__mission">${escape(site.tagline)}</p><p class="home-hero__context">${escape(site.department)}</p></div><div class="home-hero__research hero-gallery" aria-label="${copy('实验室照片与研究项目', 'Lab photos and research projects')}" role="region">
-    <img class="hero-gallery__image" alt="">
-    <div class="hero-gallery__bar"><div><strong data-caption></strong> <a class="text-link" data-story hidden>${copy('阅读项目介绍', 'Read the project story')}</a></div>
-    <div class="hero-gallery__controls"><button type="button" data-prev aria-label="${copy('上一张', 'Previous slide')}">←</button><span data-count></span><button type="button" data-next aria-label="${copy('下一张', 'Next slide')}">→</button><button type="button" data-play></button></div></div></div></section>
+    <a data-story><img class="hero-gallery__image" alt=""></a>
+    <button type="button" data-prev aria-label="${copy('上一张', 'Previous photo')}">‹</button>
+    <button type="button" data-next aria-label="${copy('下一张', 'Next photo')}">›</button></div></section>
   <section class="content-section" id="featured-projects"><div class="page-wrap"><div class="section-heading"><div><p class="eyebrow">${copy('研究项目', 'Research projects')}</p><h2>${copy('在真实环境中验证自主系统', 'Autonomous systems, validated in the physical world')}</h2></div><p>${copy('从道路、双足到水域，我们将感知、决策与控制整合为可部署的系统。', 'From roads and bipedal locomotion to marine navigation, we integrate perception, decisions, and control into deployable systems.')}</p></div><div class="project-grid">${projects.map((project) => projectCard(project)).join('')}</div></div></section>
   <section class="content-section home-papers" id="selected-publications"><div class="page-wrap"><div class="home-papers__heading"><h2>${copy('学术成果', 'Publications')}</h2><a class="text-link" href="${papersHref}">${copy('全部成果', 'All publications')}</a></div><ol class="home-papers-list">${latestPapers.map((paper) => {
     const href = normalizeLinks(paper)[0]?.href || papersHref;
@@ -70,9 +70,7 @@ async function renderHome() {
   const gallery = document.querySelector('.hero-gallery');
   const image = gallery.querySelector('img');
   const link = gallery.querySelector('[data-story]');
-  const play = gallery.querySelector('[data-play]');
   let index = 0;
-  let timer;
   function show(offset) {
     index = (index + offset + slides.length) % slides.length;
     const slide = slides[index];
@@ -85,22 +83,12 @@ async function renderHome() {
       image.src = local;
     }
     image.alt = slide.title;
-    gallery.querySelector('[data-caption]').textContent = slide.title;
-    gallery.querySelector('[data-count]').textContent = (index + 1) + ' / ' + slides.length;
-    link.hidden = !slide.slug;
     if (slide.slug) link.href = projectHref(slide.slug);
+    else link.removeAttribute('href');
   }
-  function setPlaying(active) {
-    clearInterval(timer);
-    timer = active ? setInterval(() => show(1), 6000) : null;
-    play.textContent = active ? copy('暂停', 'Pause') : copy('播放', 'Play');
-  }
-  for (const [selector, offset] of [['[data-prev]', -1], ['[data-next]', 1]]) {
-    gallery.querySelector(selector).onclick = () => { setPlaying(false); show(offset); };
-  }
-  play.onclick = () => setPlaying(!timer);
+  gallery.querySelector('[data-prev]').onclick = () => show(-1);
+  gallery.querySelector('[data-next]').onclick = () => show(1);
   show(0);
-  setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
 
 async function renderResearch() {
