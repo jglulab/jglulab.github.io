@@ -7,12 +7,10 @@ if (location.hostname === "jglulab.github.io") {
   document.head.append(script);
 }
 const menu = one(".menu");
-const homepage = one(".home header");
-if (homepage) {
-  homepage.querySelector("nav").addEventListener("click", e => {
-    if (e.target.closest("a")) setMenu(false);
-  });
-}
+const header = one(".site-header");
+header.querySelector("nav").addEventListener("click", e => {
+  if (e.target.closest("a")) setMenu(false);
+});
 function setMenu(open) {
   menu.setAttribute("aria-expanded", open);
   one("nav").classList.toggle("open", open);
@@ -29,7 +27,7 @@ document.addEventListener("keydown", (e) => {
 });
 function updateTop() {
   one(".up").hidden = scrollY < 500;
-  homepage?.classList.toggle("scrolled", scrollY > 40);
+  header.classList.toggle("scrolled", scrollY > 40);
 }
 addEventListener("scroll", updateTop, { passive: true });
 updateTop();

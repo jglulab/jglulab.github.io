@@ -56,8 +56,8 @@ for (const lang of ["zh", "en"]) {
     const link = (k) =>
       `<a href="${base}${url(k)}"${section === k ? ' aria-current="page"' : ""}>${labels[k]}</a>`;
     const other = root + (en ? "" : "en/") + url(path);
-    const version = path ? "" : "?v=20261209-originals";
-    const homeNav = ["", "about", "team", "research", "publications", "news", "join"];
+    const version = "?v=20261209-navigation";
+    const primaryNav = ["", "about", "team", "research", "publications", "news", "join"];
     const contact = t("联系我们", "Contact");
     const output = `<!doctype html>
 <html lang="${t("zh-CN", "en")}">
@@ -69,19 +69,19 @@ for (const lang of ["zh", "en"]) {
 <link rel="icon" href="${root}images/lab_logo_img.png">
 <link rel="stylesheet" href="${root}assets/mit.css${version}"><script defer src="${root}assets/mit.js${version}"></script>
 </head>
-<body class="${section || "home"}"${path ? "" : ' id="top"'}>
-<header${path ? ' id="top"' : ""}><div class="toolbar">
+<body class="${section || "home"}" id="top">
+<header class="site-header"><div class="toolbar">
 <a class="brand" href="${base}"><img src="${root}images/lab_logo_img.png" alt=""><span><strong>SJTU <b>MVAS</b></strong><span class="full-name">${site.labName}</span><span class="short-name">${t("机器视觉与自主系统实验室","MVAS Lab")}</span></span></a>
-${path ? `<nav id="nav" aria-label="${t("主导航", "Main navigation")}">${main.map(link).join("")}</nav>` : `<div class="utility"><a href="${site.university.url}">${site.university.name}</a><a href="#contact">${contact}</a></div>
+<div class="utility"><a href="${site.university.url}">${site.university.name}</a><a href="#contact">${contact}</a></div>
 <nav id="nav" aria-label="${t("主导航", "Main navigation")}">
-<div class="primary">${homeNav.map(link).join("")}</div>
-<div class="more">${Object.keys(labels).filter(k => !homeNav.includes(k)).map(link).join("")}<a href="#contact">${contact}</a></div>
-</nav>`}
+<div class="primary">${primaryNav.map(link).join("")}</div>
+<div class="more">${Object.keys(labels).filter(k => !primaryNav.includes(k)).map(link).join("")}<a href="#contact">${contact}</a></div>
+</nav>
 <a class="lang" href="${other}" lang="${t("en", "zh-CN")}">${t("EN", "中文")}</a>
-<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="${t("菜单", "Menu")}">${path ? "☰" : '<span aria-hidden="true"></span>'}</button>
+<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="${t("菜单", "Menu")}"><span aria-hidden="true"></span></button>
 </div></header>
 <main>${body.replaceAll("ROOT/", root).replaceAll("BASE/", base)}</main>
-<footer${path ? "" : ' id="contact"'}><img loading="lazy" src="${root}images/map3D.jpeg" alt="">
+<footer id="contact"><img loading="lazy" src="${root}images/map3D.jpeg" alt="">
 <h2>${t("联系方式", "Contact")}</h2>
 <address><div><a href="${site.university.url}">${site.university.name}</a><br>${site.department}<br>${site.address}</div>
 <div>MVAS Lab<br>${email(site.email)}</div></address>
