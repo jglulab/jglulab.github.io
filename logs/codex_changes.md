@@ -285,3 +285,6 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 
 ## 2026-12-09 调整正式首页项目入口
 将中英文首页的三个项目链接整体移至“关于实验室”介绍段落与招募卡片之间。同步 index.html、en/index.html、academic-site/_pages 首页源文件、迁移清单和 scripts/academic-migrate.py。DOM 检查确认上下文、三个目标链接与顺序，生成器通过语法检查。线上待验收。
+## 2026-12-09 分开发布两版 MIT 网站
+- .github/workflows/deploy-pages.yml 和 scripts/assemble-pages.py 分别从 mit-old、mit-new 分支组装同名子目录，并检查中英文页面及相对路径。旧版工作树从 1b7e492 创建，新版从含合影原图的 6b93428 创建。
+- 核对两个远端分支及本地工作树指向，保留旧版提交原貌。发布验证由 GitHub Pages 工作流执行，本次未在实体手机上测试。

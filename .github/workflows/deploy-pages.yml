@@ -1,4 +1,4 @@
-name: Deploy three sites
+name: Deploy four sites
 on:
   push:
     branches: [main]
@@ -20,7 +20,9 @@ jobs:
       - uses: actions/checkout@v4
         with: {ref: main, path: main, persist-credentials: false}
       - uses: actions/checkout@v4
-        with: {ref: mit, path: mit-new, persist-credentials: false}
+        with: {ref: mit-new, path: mit-new, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {ref: mit-old, path: mit-old, persist-credentials: false}
       - uses: actions/checkout@v4
         with: {ref: spacelab-mvas, path: spacelab, persist-credentials: false}
       - uses: actions/setup-node@v4
