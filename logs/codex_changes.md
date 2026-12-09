@@ -329,3 +329,7 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 ## 2026-12-09 压缩团队成员筛选栏
 - assets/mit.css 将团队页桌面筛选标题与三个控件排为一行，上下内边距由各 32px 缩至 8px，去除标签各 10px 的垂直内边距。手机展开后状态与排序并排，搜索框独占下一行。首个成员分组的顶部留白改为 20px，让成员列表更靠近筛选栏。
 - scripts/build-mit.mjs、team/index.html、en/team/index.html 更新团队页资源版本。Chrome 测量中英文 1440、769px 宽度下筛选栏由 183px 降为 80px；390、320px 下折叠由 52px 降为 44px，展开由 323px 降为 183px。已操作状态筛选、排序选项、搜索和折叠；未测实体手机。
+
+## 2026-12-09 导航固定改为可选
+- scripts/build-mit.mjs 和生成的中英文内容页在右上角菜单中加入“固定导航栏”开关。assets/mit.css 将带封面的默认 fixed 改为 absolute，纯文字页默认 sticky 改为 relative；开启时恢复固定定位及锚点偏移。
+- assets/mit.js 默认关闭，使用新版专属本地存储键记住选择。Chrome 在 390px 和 1440px 宽度实测首页、团队页和英文关于页，默认滚动后导航完全离开视口；手动开启后在顶部固定，跨语言及页面可保留选择，关闭并刷新后仍关闭。未测实体手机。

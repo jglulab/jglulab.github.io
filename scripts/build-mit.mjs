@@ -56,7 +56,7 @@ for (const lang of ["zh", "en"]) {
     const link = (k) =>
       `<a href="${base}${url(k)}"${section === k ? ' aria-current="page"' : ""}>${labels[k]}</a>`;
     const other = root + (en ? "" : "en/") + url(path);
-    const version = section === "team" ? "?v=20261209-team-filters" : "?v=20261209-navigation";
+    const version = "?v=20261209-pin";
     const primaryNav = ["", "about", "team", "research", "publications", "news", "join"];
     const contact = t("联系我们", "Contact");
     const output = `<!doctype html>
@@ -75,7 +75,8 @@ for (const lang of ["zh", "en"]) {
 <div class="utility"><a href="${site.university.url}">${site.university.name}</a><a href="#contact">${contact}</a></div>
 <nav id="nav" aria-label="${t("主导航", "Main navigation")}">
 <div class="primary">${primaryNav.map(link).join("")}</div>
-<div class="more">${Object.keys(labels).filter(k => !primaryNav.includes(k)).map(link).join("")}<a href="#contact">${contact}</a></div>
+<div class="more">${Object.keys(labels).filter(k => !primaryNav.includes(k)).map(link).join("")}<a href="#contact">${contact}</a>
+<label class="pin-option"><input type="checkbox" role="switch" id="pin-nav">${t("固定导航栏", "Pin navigation")}</label></div>
 </nav>
 <a class="lang" href="${other}" lang="${t("en", "zh-CN")}">${t("EN", "中文")}</a>
 <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="${t("菜单", "Menu")}"><span aria-hidden="true"></span></button>

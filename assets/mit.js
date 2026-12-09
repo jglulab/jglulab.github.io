@@ -8,6 +8,19 @@ if (location.hostname === "jglulab.github.io") {
 }
 const menu = one(".menu");
 const header = one(".site-header");
+const pin = one("#pin-nav");
+const pinKey = "mvas.mit-new.pin-navigation";
+function applyPin(value) {
+  pin.checked = value;
+  document.documentElement.classList.toggle("nav-pinned", value);
+}
+let pinned = false;
+try { pinned = localStorage.getItem(pinKey) === "on"; } catch { /* Storage is optional. */ }
+applyPin(pinned);
+pin.addEventListener("change", () => {
+  applyPin(pin.checked);
+  try { localStorage.setItem(pinKey, pin.checked ? "on" : "off"); } catch { /* Keep the choice for this page. */ }
+});
 header.querySelector("nav").addEventListener("click", e => {
   if (e.target.closest("a")) setMenu(false);
 });

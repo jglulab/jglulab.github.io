@@ -50,7 +50,7 @@
   --song: SimSun, "宋体", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
   --toolbar-height: clamp(106px, 7.5vw, 136px);
   scrollbar-gutter: stable;
-  scroll-padding-top: calc(var(--toolbar-height) + 12px);
+  scroll-padding-top: 12px;
   --display: "Titillium Web", Arial, "Microsoft YaHei", sans-serif;
   color: #312b2c;
   background: var(--paper);
@@ -749,19 +749,26 @@ address {
   background: white;
 }
 .home main, footer, .site-header .toolbar { max-width: none; }
+html.nav-pinned { scroll-padding-top: calc(var(--toolbar-height) + 12px); }
 .site-header {
-  position: fixed;
+  --overlay-position: absolute;
+  --inline-position: relative;
+  position: var(--overlay-position);
   inset: 0 0 auto;
   border-top: 4px solid var(--accent);
   background: linear-gradient(180deg, #1a1012b8, transparent);
   box-shadow: none;
   transition: background-color .25s;
 }
+.nav-pinned .site-header {
+  --overlay-position: fixed;
+  --inline-position: sticky;
+}
 body:not(.home):not(:has(main > .hero:first-child)) > .site-header {
-  position: sticky;
+  position: var(--inline-position);
   background: var(--accent);
 }
-.site-header.scrolled, .site-header:has(.open) {
+.nav-pinned .site-header.scrolled, .site-header:has(.open) {
   background-color: var(--accent);
   background-image: none;
   box-shadow: 0 3px 12px #0002;
@@ -1153,4 +1160,17 @@ footer a:hover { text-decoration: underline; }
   .team .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
   .team .controls .search { grid-column: 1 / -1; }
   .team .toggle[aria-expanded="false"] + .controls { display: none; }
+}
+
+.pin-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  min-height: 44px;
+  cursor: pointer;
+}
+.pin-option input { width: 1.1em; height: 1.1em; accent-color: #731017; }
+@media (max-width: 1100px) {
+  .pin-option { padding: 0 12px; justify-content: start; }
 }
