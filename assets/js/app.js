@@ -61,6 +61,7 @@ async function renderHome() {
     <button type="button" data-prev aria-label="${copy('上一张', 'Previous photo')}">‹</button>
     <button type="button" data-next aria-label="${copy('下一张', 'Next photo')}">›</button></div></section>
   <section class="content-section" id="featured-projects"><div class="page-wrap"><div class="section-heading"><div><p class="eyebrow">${copy('研究项目', 'Research projects')}</p><h2>${copy('在真实环境中验证自主系统', 'Autonomous systems, validated in the physical world')}</h2></div><p>${copy('从道路、双足到水域，我们将感知、决策与控制整合为可部署的系统。', 'From roads and bipedal locomotion to marine navigation, we integrate perception, decisions, and control into deployable systems.')}</p></div><div class="project-grid">${projects.map((project) => projectCard(project)).join('')}</div></div></section>
+  <section class="content-section content-section--panel" id="latest-news"><div class="page-wrap"><div class="section-heading"><div><p class="eyebrow">${copy('实验室动态', 'News')}</p><h2>${copy('近期动态', 'Latest updates')}</h2></div></div><div class="news-list">${latestNews.map((item) => `<article class="news-item"><time datetime="${escape(item.date)}">${escape(item.date)}</time><div><h3>${escape(item.title)}</h3><p>${escape(item.summary)}</p></div></article>`).join('')}</div></div></section>
   <section class="content-section home-papers" id="selected-publications"><div class="page-wrap"><div class="home-papers__heading"><h2>${copy('学术成果', 'Publications')}</h2><a class="text-link" href="${papersHref}">${copy('全部成果', 'All publications')}</a></div><ol class="home-papers-list">${latestPapers.map((paper) => {
     const href = normalizeLinks(paper)[0]?.href || papersHref;
     return `<li class="home-paper">
@@ -68,8 +69,7 @@ async function renderHome() {
       <div><h3><a href="${escape(href)}"${href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : ''}>${escape(paper.title)}</a></h3>
       ${paper.venue ? `<p class="home-paper__venue">${escape(paper.venue)}</p>` : ''}</div>
     </li>`;
-  }).join('')}</ol></div></section>
-  <section class="content-section content-section--panel" id="latest-news"><div class="page-wrap"><div class="section-heading"><div><p class="eyebrow">${copy('实验室动态', 'News')}</p><h2>${copy('近期动态', 'Latest updates')}</h2></div></div><div class="news-list">${latestNews.map((item) => `<article class="news-item"><time datetime="${escape(item.date)}">${escape(item.date)}</time><div><h3>${escape(item.title)}</h3><p>${escape(item.summary)}</p></div></article>`).join('')}</div></div></section>`;
+  }).join('')}</ol></div></section>`;
   const gallery = document.querySelector('.hero-gallery');
   const image = gallery.querySelector('img');
   const link = gallery.querySelector('[data-story]');
