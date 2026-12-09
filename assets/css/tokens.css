@@ -1,15 +1,15 @@
 :root {
   --color-ink: #252525;
   --color-surface: #ffffff;
-  --color-paper: #f7f7f5;
-  --color-panel: #eeeeeb;
+  --color-paper: #f7f5ef;
+  --color-panel: #ebe8df;
   --color-text: #252525;
   --color-muted: #66635f;
   --color-accent: #a6192e;
   --color-accent-strong: #7f1022;
   --color-link: #8b1428;
-  --color-line: #d8d7d3;
-  --content-max: 76rem;
+  --color-line: #d4d0c6;
+  --content-max: 78rem;
   --font-body: "DM Sans", "MVAS Sans", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-heading: "Source Serif 4", "MVAS Serif", "Noto Serif CJK SC", "Songti SC", serif;
   --page-gutter: clamp(1.25rem, 4vw, 4rem);

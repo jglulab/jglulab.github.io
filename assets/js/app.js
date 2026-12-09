@@ -24,9 +24,8 @@ function projectHref(slug) {
 
 function projectCard(project, showTags = false) {
   return `<article class="project-card">
-    <a class="project-card__media" href="${projectHref(project.slug)}"><img src="${escape(rootPath() + project.cover)}" alt=""></a>
+    <a class="project-card__media" href="${projectHref(project.slug)}" aria-label="${escape(project.title)}"><img src="${escape(rootPath() + project.cover)}" alt=""></a>
     <div class="project-card__body">
-      ${showTags ? `<p class="eyebrow">${escape(project.tags?.[0] || 'MVAS')}</p>` : ''}
       <h3><a href="${projectHref(project.slug)}">${escape(project.title)}</a></h3>
       <p>${escape(project.summary)}</p>
       ${showTags ? `<div class="tag-list">${(project.tags || []).map((tag) => `<span>${escape(tag)}</span>`).join('')}</div>` : ''}
@@ -143,7 +142,7 @@ function legacyPublication(record, index) {
   return {
     slug: `legacy-${index}`,
     title: record.title_en,
-    summary: [record.authors, record.venue].filter(Boolean).join(' · '),
+    summary: record.authors || '',
     cover: 'images/pdf_icon.png',
     year: String(record.year || ''),
     venue: record.venue || '',
@@ -178,7 +177,7 @@ async function renderPublications() {
 
 async function renderJoin() {
   const join = await dataset('join');
-  main().innerHTML = `${pageIntro(copy('加入我们', 'Join us'), join.title, join.intro)}<div class="join-grid"><section><h2>${copy('开放方向', 'Opportunities')}</h2><ul>${join.roles.map((role) => `<li>${escape(role)}</li>`).join('')}</ul></section><section><h2>${copy('联系前可准备', 'Helpful materials')}</h2><ul>${join.materials.map((material) => `<li>${escape(material)}</li>`).join('')}</ul></section><section><h2>${copy('联系', 'Contact')}</h2><p><a href="mailto:${escape(join.contact)}">${escape(join.contact)}</a></p></section></div></section>`;
+  main().innerHTML = `${pageIntro(copy('加入我们', 'Join us'), join.title, join.intro)}<div class="join-grid"><section class="join-contact"><h2>${copy('联系', 'Contact')}</h2><p><a href="mailto:${escape(join.contact)}">${escape(join.contact)}</a></p></section><section><h2>${copy('开放方向', 'Opportunities')}</h2><ul>${join.roles.map((role) => `<li>${escape(role)}</li>`).join('')}</ul></section><section><h2>${copy('联系前可准备', 'Helpful materials')}</h2><ul>${join.materials.map((material) => `<li>${escape(material)}</li>`).join('')}</ul></section></div></section>`;
 }
 
 const pageRenderers = { home: renderHome, research: renderResearch, people: renderPeople, publications: renderPublications, join: renderJoin, project: renderProject };
