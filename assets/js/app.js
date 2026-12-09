@@ -42,15 +42,24 @@ async function renderHome() {
   const [site, projects, news, publications] = await Promise.all([dataset('site'), dataset('projects'), dataset('news'), publicationRecords()]);
   validateCollection('projects', projects);
   validateCollection('news', news);
-  const shouldAutoplay = !window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 47.99rem)').matches;
   const latestNews = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
-  const featured = projects[0];
+  const photos = [
+    [2, '团队合照', 'Team photo'], [0, '擂主合影', 'Award group photo'],
+    [1, '比赛现场（一）', 'At the competition (1)'], [3, '比赛现场（二）', 'At the competition (2)'],
+    [4, '团队合照（二）', 'Team photo (2)'],
+  ];
+  const sharedNames = ['擂主合影', '现场照片1', '合照1', '现场照片2', '合照2'];
+  const slides = photos.map(([id, zh, en]) => ({
+    title: copy('2026 挑战杯 · ' + zh, '2026 Challenge Cup · ' + en),
+    cover: 'assets/cup-2026/' + id + '.webp',
+    shared: '/asset/日常新闻/2026挑战杯/网页/' + sharedNames[id] + '.webp',
+  })).concat(projects);
   const papersHref = `${rootPath()}htmls/publications_${language()}.html`;
   const latestPapers = publications.slice(0, 2);
-  main().innerHTML = `<section class="home-hero page-wrap"><div class="home-hero__copy"><p class="eyebrow">${escape(site.shortName)}</p><h1>${escape(site.labName)}</h1><p class="home-hero__mission">${escape(site.tagline)}</p><p class="home-hero__context">${escape(site.department)}</p></div><div class="home-hero__research"><div class="home-video" id="hero">
-    <video${shouldAutoplay ? ' autoplay' : ''} muted loop playsinline preload="metadata" poster="${escape(rootPath() + projects[0].cover)}"><source src="${escape(projects[0].video)}" type="video/mp4"></video>
-    ${shouldAutoplay ? '' : `<div class="home-video__controls"><button class="button" type="button" id="hero-play">${copy('播放项目演示', 'Play project demo')}</button></div>`}
-  </div><div class="hero-project"><div><h2>${escape(featured.title)}</h2><p>${escape(featured.summary)}</p></div><a class="text-link" href="${projectHref(featured.slug)}">${copy('阅读项目介绍', 'Read the project story')}</a></div></div></section>
+  main().innerHTML = `<section class="home-hero page-wrap"><div class="home-hero__copy"><p class="eyebrow">${escape(site.shortName)}</p><h1>${escape(site.labName)}</h1><p class="home-hero__mission">${escape(site.tagline)}</p><p class="home-hero__context">${escape(site.department)}</p></div><div class="home-hero__research hero-gallery" aria-label="${copy('实验室照片与研究项目', 'Lab photos and research projects')}" role="region">
+    <img class="hero-gallery__image" alt="">
+    <div class="hero-gallery__bar"><div><strong data-caption></strong> <a class="text-link" data-story hidden>${copy('阅读项目介绍', 'Read the project story')}</a></div>
+    <div class="hero-gallery__controls"><button type="button" data-prev aria-label="${copy('上一张', 'Previous slide')}">←</button><span data-count></span><button type="button" data-next aria-label="${copy('下一张', 'Next slide')}">→</button><button type="button" data-play></button></div></div></div></section>
   <section class="content-section" id="featured-projects"><div class="page-wrap"><div class="section-heading"><div><p class="eyebrow">${copy('研究项目', 'Research projects')}</p><h2>${copy('在真实环境中验证自主系统', 'Autonomous systems, validated in the physical world')}</h2></div><p>${copy('从道路、双足到水域，我们将感知、决策与控制整合为可部署的系统。', 'From roads and bipedal locomotion to marine navigation, we integrate perception, decisions, and control into deployable systems.')}</p></div><div class="project-grid">${projects.map((project) => projectCard(project)).join('')}</div></div></section>
   <section class="content-section home-papers" id="selected-publications"><div class="page-wrap"><div class="home-papers__heading"><h2>${copy('学术成果', 'Publications')}</h2><a class="text-link" href="${papersHref}">${copy('全部成果', 'All publications')}</a></div><ol class="home-papers-list">${latestPapers.map((paper) => {
     const href = normalizeLinks(paper)[0]?.href || papersHref;
@@ -58,11 +67,40 @@ async function renderHome() {
   }).join('')}</ol></div></section>
   <section class="content-section content-section--panel" id="latest-news"><div class="page-wrap"><div class="section-heading"><div><p class="eyebrow">${copy('实验室动态', 'News')}</p><h2>${copy('近期动态', 'Latest updates')}</h2></div></div><div class="news-list">${latestNews.map((item) => `<article class="news-item"><time datetime="${escape(item.date)}">${escape(item.date)}</time><div><h3>${escape(item.title)}</h3><p>${escape(item.summary)}</p></div></article>`).join('')}</div></div></section>
   <section class="content-section join-cta" id="join-cta"><div class="page-wrap"><div class="join-cta__inner"><div><p class="eyebrow">${copy('加入我们', 'Join us')}</p><h2>${copy('把研究变成真实系统', 'Turn research into real systems')}</h2><p>${copy('欢迎对机器视觉、机器人和自主系统感兴趣的同学联系实验室。', 'Students interested in machine vision, robotics, and autonomous systems are welcome to get in touch.')}</p></div><a class="button" href="${rootPath()}htmls/join_${language()}.html">${copy('了解招募信息', 'Learn about opportunities')}</a></div></div></section>`;
-  document.querySelector('#hero-play')?.addEventListener('click', async () => {
-    const video = document.querySelector('#hero video');
-    video.controls = true;
-    await video.play();
-  });
+  const gallery = document.querySelector('.hero-gallery');
+  const image = gallery.querySelector('img');
+  const link = gallery.querySelector('[data-story]');
+  const play = gallery.querySelector('[data-play]');
+  let index = 0;
+  let timer;
+  function show(offset) {
+    index = (index + offset + slides.length) % slides.length;
+    const slide = slides[index];
+    const local = rootPath() + slide.cover;
+    image.onerror = null;
+    if (slide.shared && location.hostname === 'jglulab.github.io') {
+      image.onerror = () => { image.onerror = null; image.src = local; };
+      image.src = slide.shared;
+    } else {
+      image.src = local;
+    }
+    image.alt = slide.title;
+    gallery.querySelector('[data-caption]').textContent = slide.title;
+    gallery.querySelector('[data-count]').textContent = (index + 1) + ' / ' + slides.length;
+    link.hidden = !slide.slug;
+    if (slide.slug) link.href = projectHref(slide.slug);
+  }
+  function setPlaying(active) {
+    clearInterval(timer);
+    timer = active ? setInterval(() => show(1), 6000) : null;
+    play.textContent = active ? copy('暂停', 'Pause') : copy('播放', 'Play');
+  }
+  for (const [selector, offset] of [['[data-prev]', -1], ['[data-next]', 1]]) {
+    gallery.querySelector(selector).onclick = () => { setPlaying(false); show(offset); };
+  }
+  play.onclick = () => setPlaying(!timer);
+  show(0);
+  setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
 
 async function renderResearch() {

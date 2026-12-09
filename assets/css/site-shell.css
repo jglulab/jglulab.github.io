@@ -1020,3 +1020,9 @@ body[data-lang="en"] .site-identity__name { max-width: 24em; font-size: .86rem; 
   .site-identity__mark { width: 1.65rem; height: 1.65rem; }
   .home-hero h1 { font-size: 1.9rem; }
 }
+
+.hero-gallery__image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--color-paper); }
+.hero-gallery__bar, .hero-gallery__controls { display: flex; align-items: center; gap: .6rem; }
+.hero-gallery__bar { justify-content: space-between; flex-wrap: wrap; margin-top: .65rem; }
+.hero-gallery__controls button { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: .2rem; min-width: 44px; min-height: 44px; cursor: pointer; font: inherit; }
+.hero-gallery [hidden] { display: none; }
