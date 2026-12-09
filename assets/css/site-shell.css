@@ -1174,3 +1174,5 @@ body[data-lang="en"] .site-identity__name { max-width: 24em; font-size: .86rem; 
   .project-detail video, .project-detail > div > img { aspect-ratio: 4 / 3; }
   .publications-page .publication-year { font-size: 1rem; }
 }
+
+.person-card .researcher-email { overflow-wrap: anywhere; }

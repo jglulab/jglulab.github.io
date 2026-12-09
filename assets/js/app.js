@@ -122,13 +122,14 @@ async function renderProject() {
 }
 
 function personCard(person) {
+  const researcher = person.group === copy('研究人员', 'Researchers');
   const links = [
-    person.email ? { label: 'Email', href: `mailto:${person.email}` } : null,
+    person.email && !researcher ? { label: 'Email', href: `mailto:${person.email}` } : null,
     person.homepage ? { label: 'Home', href: person.homepage } : null,
     person.scholar ? { label: 'Scholar', href: person.scholar } : null,
     person.github ? { label: 'GitHub', href: person.github } : null,
   ].filter(Boolean);
-  return `<article class="person-card"><div class="person-portrait"><img src="${escape(rootPath() + person.photo)}" alt="${escape(person.name)}"></div><div class="person-card__body"><h3>${escape(person.name)}</h3><p>${escape(person.role)}</p>${links.length ? `<div class="person-links">${links.map((link) => `<a href="${escape(link.href)}"${link.href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : ''}>${link.label}</a>`).join('')}</div>` : ''}</div></article>`;
+  return `<article class="person-card"><div class="person-portrait"><img src="${escape(rootPath() + person.photo)}" alt="${escape(person.name)}"></div><div class="person-card__body"><h3>${escape(person.name)}</h3><p>${escape(person.role)}</p>${researcher && person.email ? `<p class="researcher-email">${escape(person.email)}</p>` : ''}${links.length ? `<div class="person-links">${links.map((link) => `<a href="${escape(link.href)}"${link.href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : ''}>${link.label}</a>`).join('')}</div>` : ''}</div></article>`;
 }
 
 async function renderPeople() {
