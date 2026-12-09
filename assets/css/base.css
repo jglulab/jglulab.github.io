@@ -1,3 +1,10 @@
+/* Self-hosted editorial typography, with readable system fallbacks. */
+@font-face { font-family: 'MVAS Sans'; src: url('../fonts/noto-sans-sc-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'MVAS Sans'; src: url('../fonts/noto-sans-sc-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'MVAS Serif'; src: url('../fonts/noto-serif-sc-semibold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Source Serif 4'; src: url('../fonts/source-serif.woff2') format('woff2'); font-weight: 200 900; font-style: normal; font-display: swap; }
+
 *,
 *::before,
 *::after {
@@ -5,7 +12,11 @@
 }
 
 html {
-  font-family: "Source Sans 3", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.75;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
   color: var(--color-text);
   background: var(--color-surface);
   scroll-behavior: smooth;
@@ -15,6 +26,7 @@ body {
   margin: 0;
   min-width: 20rem;
   background: var(--color-surface);
+  overflow-wrap: break-word;
 }
 
 a {

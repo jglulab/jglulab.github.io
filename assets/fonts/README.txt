@@ -1,0 +1,1 @@
+Noto CJK SC font subsets derived from local fonts-noto-cjk (SIL OFL), using current MVAS source Unicode repertoire. New characters fall back to system CJK fonts. Latin fonts copied with their upstream OFL license.

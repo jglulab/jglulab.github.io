@@ -39,20 +39,24 @@ function pageIntro(label, title, description) {
 }
 
 async function renderHome() {
-  const [site, projects, news] = await Promise.all([dataset('site'), dataset('projects'), dataset('news')]);
+  const [site, projects, news, publications] = await Promise.all([dataset('site'), dataset('projects'), dataset('news'), publicationRecords()]);
   validateCollection('projects', projects);
   validateCollection('news', news);
   const shouldAutoplay = !window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 47.99rem)').matches;
   const latestNews = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   const featured = projects[0];
-  main().innerHTML = `<section class="home-video" id="hero">
+  const papersHref = `${rootPath()}htmls/publications_${language()}.html`;
+  const latestPapers = publications.slice(0, 2);
+  main().innerHTML = `<section class="home-hero page-wrap"><div class="home-hero__copy"><p class="eyebrow">${escape(site.shortName)}</p><h1>${escape(site.labName)}</h1><p class="home-hero__mission">${escape(site.tagline)}</p><p class="home-hero__context">${escape(site.department)}</p></div><div class="home-hero__research"><div class="home-video" id="hero">
     <video${shouldAutoplay ? ' autoplay' : ''} muted loop playsinline preload="metadata" poster="${escape(rootPath() + projects[0].cover)}"><source src="${escape(projects[0].video)}" type="video/mp4"></video>
     ${shouldAutoplay ? '' : `<div class="home-video__controls"><button class="button" type="button" id="hero-play">${copy('播放项目演示', 'Play project demo')}</button></div>`}
-  </section>
+  </div><div class="hero-project"><div><h2>${escape(featured.title)}</h2><p>${escape(featured.summary)}</p></div><a class="text-link" href="${projectHref(featured.slug)}">${copy('阅读项目介绍', 'Read the project story')}</a></div></div></section>
   <cup-gallery></cup-gallery>
-  <section class="content-section" id="featured-project"><div class="page-wrap"><div class="feature-project"><div><p class="eyebrow">${copy('代表项目', 'Featured project')}</p><h2>${escape(featured.title)}</h2><p class="feature-project__summary">${escape(featured.summary)}</p><p><a class="text-link" href="${projectHref(featured.slug)}">${copy('阅读项目介绍', 'Read the project story')}</a></p></div><figure class="feature-project__visual"><img src="${escape(rootPath() + featured.cover)}" alt=""><figcaption>${escape((featured.tags || []).join(' / '))}</figcaption></figure></div></div></section>
-  <section class="content-section content-section--panel" id="lab-introduction"><div class="page-wrap"><div class="lab-intro"><p class="eyebrow">${escape(site.shortName)}</p><h2>${escape(site.tagline)}</h2><p>${escape(site.department)}</p></div></div></section>
   <section class="content-section" id="featured-projects"><div class="page-wrap"><div class="section-heading"><div><p class="eyebrow">${copy('研究项目', 'Research projects')}</p><h2>${copy('在真实环境中验证自主系统', 'Autonomous systems, validated in the physical world')}</h2></div><p>${copy('从道路、双足到水域，我们将感知、决策与控制整合为可部署的系统。', 'From roads and bipedal locomotion to marine navigation, we integrate perception, decisions, and control into deployable systems.')}</p></div><div class="project-grid">${projects.map((project) => projectCard(project)).join('')}</div></div></section>
+  <section class="content-section home-papers" id="selected-publications"><div class="page-wrap"><div class="home-papers__heading"><h2>${copy('学术成果', 'Publications')}</h2><a class="text-link" href="${papersHref}">${copy('全部成果', 'All publications')}</a></div><ol class="home-papers-list">${latestPapers.map((paper) => {
+    const href = normalizeLinks(paper)[0]?.href || papersHref;
+    return `<li class="home-paper"><p class="home-paper__meta"><span>${escape(paper.year)}</span><span>${escape(paper.venue)}</span></p><h3><a href="${escape(href)}"${href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : ''}>${escape(paper.title)}</a></h3></li>`;
+  }).join('')}</ol></div></section>
   <section class="content-section content-section--panel" id="latest-news"><div class="page-wrap"><div class="section-heading"><div><p class="eyebrow">${copy('实验室动态', 'News')}</p><h2>${copy('近期动态', 'Latest updates')}</h2></div></div><div class="news-list">${latestNews.map((item) => `<article class="news-item"><time datetime="${escape(item.date)}">${escape(item.date)}</time><div><h3>${escape(item.title)}</h3><p>${escape(item.summary)}</p></div></article>`).join('')}</div></div></section>
   <section class="content-section join-cta" id="join-cta"><div class="page-wrap"><div class="join-cta__inner"><div><p class="eyebrow">${copy('加入我们', 'Join us')}</p><h2>${copy('把研究变成真实系统', 'Turn research into real systems')}</h2><p>${copy('欢迎对机器视觉、机器人和自主系统感兴趣的同学联系实验室。', 'Students interested in machine vision, robotics, and autonomous systems are welcome to get in touch.')}</p></div><a class="button" href="${rootPath()}htmls/join_${language()}.html">${copy('了解招募信息', 'Learn about opportunities')}</a></div></div></section>`;
   document.querySelector('#hero-play')?.addEventListener('click', async () => {
@@ -96,7 +100,7 @@ function personCard(person) {
     person.scholar ? { label: 'Scholar', href: person.scholar } : null,
     person.github ? { label: 'GitHub', href: person.github } : null,
   ].filter(Boolean);
-  return `<article class="person-card"><img src="${escape(rootPath() + person.photo)}" alt="${escape(person.name)}"><div class="person-card__body"><h3>${escape(person.name)}</h3><p>${escape(person.role)}</p>${links.length ? `<div class="person-links">${links.map((link) => `<a href="${escape(link.href)}"${link.href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : ''}>${link.label}</a>`).join('')}</div>` : ''}</div></article>`;
+  return `<article class="person-card"><div class="person-portrait"><img src="${escape(rootPath() + person.photo)}" alt="${escape(person.name)}"></div><div class="person-card__body"><h3>${escape(person.name)}</h3><p>${escape(person.role)}</p>${links.length ? `<div class="person-links">${links.map((link) => `<a href="${escape(link.href)}"${link.href.startsWith('http') ? ' target="_blank" rel="noreferrer"' : ''}>${link.label}</a>`).join('')}</div>` : ''}</div></article>`;
 }
 
 async function renderPeople() {
@@ -130,13 +134,17 @@ function publicationCard(publication) {
   return `<article class="publication-card"><div class="publication-year">${escape(publication.year)}</div><div><h3>${escape(publication.title)}</h3><p>${escape(publication.summary)}</p>${publication.venue ? `<p>${escape(publication.venue)}</p>` : ''}${links.length ? `<div class="project-links">${links.map((link) => `<a href="${escape(link.href)}" target="_blank" rel="noreferrer">${escape(link.label)}</a>`).join('')}</div>` : ''}</div></article>`;
 }
 
-async function renderPublications() {
+async function publicationRecords() {
   const [curated, legacy] = await Promise.all([dataset('publications'), loadJson(`${rootPath()}htmls/publications.json`)]);
-  const publications = [...curated, ...legacy.map(legacyPublication)].filter((publication, index, records) => !publication.doi || records.findIndex((item) => item.doi === publication.doi) === index).sort((a, b) => Number(b.year) - Number(a.year));
+  return [...curated, ...legacy.map(legacyPublication)].filter((publication, index, records) => !publication.doi || records.findIndex((item) => item.doi === publication.doi) === index).sort((a, b) => Number(b.year) - Number(a.year));
+}
+
+async function renderPublications() {
+  const publications = await publicationRecords();
   const years = [...new Set(publications.map((publication) => publication.year).filter(Boolean))];
   const types = [...new Set(publications.map((publication) => publication.type).filter(Boolean))];
   const renderPublications = (records) => `<p id="publication-count" aria-live="polite">${copy(`显示 ${records.length} 篇成果`, `Showing ${records.length} publications`)}</p>${records.map(publicationCard).join('')}`;
-  main().innerHTML = `${pageIntro(copy('学术成果', 'Publications'), copy('将方法沉淀为可检验的知识', 'Methods made into testable knowledge'), copy('论文条目沿用已有英文原文，外部链接仅在真实链接可用时展示。', 'Publication titles retain their original English form; external links appear only when a valid destination is available.'))}<div class="filters"><label><span class="eyebrow">${copy('筛选', 'Filter')}</span><input id="publication-filter" type="search" placeholder="${copy('按标题、作者或期刊检索', 'Search title, author, or venue')}"></label><label><span class="eyebrow">${copy('年份', 'Year')}</span><select id="publication-year"><option value="">${copy('全部年份', 'All years')}</option>${years.map((year) => `<option value="${escape(year)}">${escape(year)}</option>`).join('')}</select></label><label><span class="eyebrow">${copy('类型', 'Type')}</span><select id="publication-type"><option value="">${copy('全部类型', 'All types')}</option>${types.map((type) => `<option value="${escape(type)}">${escape(type)}</option>`).join('')}</select></label></div><div class="publication-list" id="publication-list">${renderPublications(publications)}</div></section>`;
+  main().innerHTML = `<section class="page-wrap publications-page"><header class="publications-header"><h1>${copy('学术成果', 'Publications')}</h1></header><div class="filters publication-filters"><label><span>${copy('检索', 'Search')}</span><input id="publication-filter" type="search" placeholder="${copy('标题、作者或期刊', 'Title, author, or venue')}"></label><label><span>${copy('年份', 'Year')}</span><select id="publication-year"><option value="">${copy('全部年份', 'All years')}</option>${years.map((year) => `<option value="${escape(year)}">${escape(year)}</option>`).join('')}</select></label><label><span>${copy('类型', 'Type')}</span><select id="publication-type"><option value="">${copy('全部类型', 'All types')}</option>${types.map((type) => `<option value="${escape(type)}">${escape(type === 'journal' ? copy('期刊论文', 'Journal article') : type)}</option>`).join('')}</select></label></div><div class="publication-list" id="publication-list">${renderPublications(publications)}</div></section>`;
   const update = () => {
     document.querySelector('#publication-list').innerHTML = renderPublications(filterPublications(publications, document.querySelector('#publication-filter').value, document.querySelector('#publication-year').value, document.querySelector('#publication-type').value));
   };

@@ -9,7 +9,10 @@
   --color-accent-strong: #7f1022;
   --color-link: #8b1428;
   --color-line: #d8d7d3;
-  --content-max: 78rem;
+  --content-max: 76rem;
+  --font-body: "DM Sans", "MVAS Sans", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-heading: "Source Serif 4", "MVAS Serif", "Noto Serif CJK SC", "Songti SC", serif;
+  --page-gutter: clamp(1.25rem, 4vw, 4rem);
   --space-1: .5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
