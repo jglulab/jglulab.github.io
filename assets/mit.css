@@ -1159,7 +1159,7 @@ footer a:hover { text-decoration: underline; }
 :is(.team, .publications, .research) .controls select { min-width: 0; }
 :is(.team, .publications, .research) .search:before { bottom: 15px; }
 :is(.team, .publications, .research) .search:after { bottom: 14px; }
-.team .filters + .empty + .group { padding-top: 20px; }
+.team .hero + .group { padding-top: 20px; }
 
 @media (max-width: 768px) {
   :is(.team, .publications, .research) .filters .toggle { min-height: 44px; padding: 8px 16px; }

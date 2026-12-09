@@ -345,3 +345,7 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 ## 2026-12-09 关于我们页直接展示加入实验室说明
 - scripts/build-mit.mjs、about/index.html、en/about/index.html 将合照下方的招募跳转链接替换为同名二级标题和申请说明，复用加入页现有的招收对象、材料清单和邮箱。
 - Chrome 在 390px 与 1440px 宽度、禁用 JavaScript 的条件下核对中英文标题、正文、材料清单与邮件链接均可直接读取，正文无展开按钮或加入页跳转。未测实体手机。
+
+## 2026-12-09 移除团队页筛选栏
+- scripts/build-mit.mjs、team/index.html、en/team/index.html 移除成员状态、排序、搜索和筛选按钮，将封面向下箭头的目标移至首个成员分组。assets/mit.css 保留封面到名单的 20px 顶部留白。
+- Chrome 在 390px 与 1440px 检查中英文页面，筛选控件数量为零，34 名成员姓名与顺序同修改前一致，点击箭头可定位到名单。未测实体手机。

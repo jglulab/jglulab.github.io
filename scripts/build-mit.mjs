@@ -56,7 +56,7 @@ for (const lang of ["zh", "en"]) {
     const link = (k) =>
       `<a href="${base}${url(k)}"${section === k ? ' aria-current="page"' : ""}>${labels[k]}</a>`;
     const other = root + (en ? "" : "en/") + url(path);
-    const version = ["team", "research", "publications"].includes(path) ? "?v=20261209-directory-filters" : "?v=20261209-pin";
+    const version = path === "team" ? "?v=20261209-members" : ["research", "publications"].includes(path) ? "?v=20261209-directory-filters" : "?v=20261209-pin";
     const primaryNav = ["", "about", "team", "research", "publications", "news", "join"];
     const contact = t("联系我们", "Contact");
     const output = `<!doctype html>
@@ -185,18 +185,6 @@ ${p.slug === "auto-sweeper" ? `<a href="BASE/publications/#paper-1">${sources[0]
   }
   const all = t("全部", "All");
   const groups = [...new Set(people.map((p) => p.group))];
-  const status = select(t("成员状态", "Member Status"), "status", {
-    "": all,
-    current: t("在组", "Current"),
-    former: t("校友", "Former"),
-  });
-  const sort = select(t("排序", "Sort By"), "sort", {
-    "": t("默认", "None"),
-    first: t("名 A–Z", "First Name A–Z"),
-    "-first": t("名 Z–A", "First Name Z–A"),
-    last: t("姓 A–Z", "Last Name A–Z"),
-    "-last": t("姓 Z–A", "Last Name Z–A"),
-  });
   page(
     "team",
     hero(
@@ -207,12 +195,9 @@ ${p.slug === "auto-sweeper" ? `<a href="BASE/publications/#paper-1">${sources[0]
       ),
       "images/challenge-cup-2026.webp",
     ) +
-      filters(status + sort) +
       groups
         .map(
-          (
-            g,
-          ) => `<section class="group"><h2>${g}</h2>${bar}<div class="members">
+          (g, index) => `<section class="group"${index === 0 ? ' id="results"' : ""}><h2>${g}</h2>${bar}<div class="members">
 ${people
   .filter((p) => p.group === g)
   .map((p, i) => {
