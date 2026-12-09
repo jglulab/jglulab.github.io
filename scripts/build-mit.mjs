@@ -295,7 +295,7 @@ ${p.email ? email(p.email) : ""}${["homepage", "scholar", "github"]
   article(
     "about",
     `<h2>${site.labName}</h2><p>${site.tagline}</p><p>${site.department}<br>${site.address}</p>
-<img src="ROOT/images/challenge-cup-2026.webp" alt="${labels.team}"><a href="BASE/join/">${join.title}</a>`,
+<img src="ROOT/images/challenge-cup-2026.webp" alt="${labels.team}"><h2>${join.title}</h2>${intro}`,
   );
   article(
     "news",
