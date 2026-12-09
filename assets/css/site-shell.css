@@ -396,12 +396,8 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  transition: transform .3s ease;
 }
 
-.project-card__media:hover img {
-  transform: scale(1.03);
-}
 
 .project-card__body {
   padding: var(--space-2) 0 var(--space-3);
