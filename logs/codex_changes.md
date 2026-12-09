@@ -126,3 +126,7 @@ data/zh/news.json、data/en/news.json 沿用主站的双语标题、2025 年份�
 ## 2026-12-09 研究人员邮箱使用纯文本
 
 assets/js/app.js 在双语研究人员卡片将 Email 链接替换为实际地址，assets/css/site-shell.css 允许长邮箱换行。Chrome 320px 双语检查均显示两个正确邮箱、无横向溢出，负责人邮箱链接保留。10 项既有测试通过。
+
+## 2026-12-09 补齐负责人邮箱展示
+
+assets/js/app.js 去除成员卡按研究人员分组显示邮箱的限制，有邮箱即显示纯文本。Chrome 分别按卢俊国和 Junguo Lu 定位成员卡，确认 jglu@sjtu.edu.cn 可见且卡内无邮件链接；既有 10 项测试通过。
