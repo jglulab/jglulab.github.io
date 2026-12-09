@@ -745,7 +745,7 @@ address {
 
 /* Full-screen homepage. Inner pages retain their original mastheads. */
 .home {
-  --accent: #a72035;
+  --accent: #c8161e;
   --gutter: max(8.333vw, (100vw - 1580px) / 2);
   --song: SimSun, "宋体", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
   --baseline: max(2.1vw, 24px);
@@ -763,7 +763,7 @@ address {
   transition: background-color .25s;
 }
 .home header.scrolled, .home header:has(.open) {
-  background-color: #921d30;
+  background-color: var(--accent);
   background-image: none;
   box-shadow: 0 3px 12px #0002;
 }
@@ -866,7 +866,7 @@ address {
     right: 4.5vw;
     width: 228px;
     padding: 12px 0;
-    background: #921d30;
+    background: var(--accent);
     box-shadow: 0 6px 12px #0002;
   }
 }
@@ -1019,7 +1019,7 @@ address {
   height: 9px;
   margin: 14px auto 0;
   background: radial-gradient(circle, var(--accent) 3px, transparent 3.5px),
-    linear-gradient(90deg, #a7203580 40%, transparent 40% 60%, #a7203580 60%) center / 100% 1px no-repeat;
+    linear-gradient(90deg, #c8161e80 40%, transparent 40% 60%, #c8161e80 60%) center / 100% 1px no-repeat;
 }
 .headlines, .award {
   display: grid;
@@ -1054,7 +1054,7 @@ address {
 .dispatches .archive { font-size: 15px; border: 0; padding-bottom: 0; justify-content: end; }
 .home .intro .copy { line-height: 1.85; max-width: 50em; }
 .home .intro .cta { border-radius: 0; padding: .7em 2em; text-transform: none; }
-.home footer:after { background: linear-gradient(#541522cb, #541522f5); }
+.home footer:after { background: linear-gradient(#731017cb, #731017f5); }
 .home footer h2 { color: white; }
 .home footer a:hover { text-decoration: underline; }
 .home .up { z-index: 3; }
@@ -1066,7 +1066,7 @@ address {
   .home .lang { justify-content: center; }
   .home nav {
     grid-area: auto;
-    background: #921d30;
+    background: var(--accent);
     max-height: calc(100dvh - 90px);
     width: min(420px, 100%);
     overflow: auto;
