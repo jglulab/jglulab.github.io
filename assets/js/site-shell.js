@@ -59,7 +59,12 @@ export function renderSiteShell(site = {}, lang = document.body.dataset.lang) {
         </nav>
       </div>
     </header>`;
-  document.querySelector('#site-footer').innerHTML = `<footer class="site-footer"><div class="site-footer__row"><address><strong>${labels.copyright}</strong><span>${site.address || ''}</span><a href="mailto:${site.email || ''}">${site.email || ''}</a><a href="${site.university?.url || 'https://www.sjtu.edu.cn/'}" target="_blank" rel="noopener noreferrer">${site.university?.name || ''}</a></address><small>&copy; ${new Date().getFullYear()} ${labels.copyright}</small></div></footer>`;
+  const recruitment = page === 'home' ? `<div class="footer-recruitment">
+    <h2>${language === 'zh' ? '加入我们' : 'Join us'}</h2>
+    <p>${language === 'zh' ? '欢迎对机器视觉、机器人和自主系统感兴趣的同学联系实验室。' : 'Students interested in machine vision, robotics, and autonomous systems are welcome to get in touch.'}</p>
+    <a class="text-link" href="${pageHref('join')}">${language === 'zh' ? '了解招募信息' : 'Learn about opportunities'}</a>
+  </div>` : '';
+  document.querySelector('#site-footer').innerHTML = `<footer class="site-footer"><div class="site-footer__row">${recruitment}<address><strong>${labels.copyright}</strong><span>${site.address || ''}</span><a href="mailto:${site.email || ''}">${site.email || ''}</a><a href="${site.university?.url || 'https://www.sjtu.edu.cn/'}" target="_blank" rel="noopener noreferrer">${site.university?.name || ''}</a></address><small>&copy; ${new Date().getFullYear()} ${labels.copyright}</small></div></footer>`;
 
   const menu = document.querySelector('#mobile-menu');
   const button = document.querySelector('.menu-toggle');

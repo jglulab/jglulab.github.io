@@ -89,3 +89,16 @@ body[data-lang="en"] .home-hero h1 {
     column-gap: clamp(1.5rem, 3vw, 3rem);
   }
 }
+
+.site-footer__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: start;
+}
+.footer-recruitment h2 { margin: 0; font-size: 1.6rem; }
+.footer-recruitment p { max-width: 34em; margin: .65rem 0 .25rem; }
+.footer-recruitment .text-link { color: var(--color-link); }
+.site-footer small { grid-column: 1 / -1; max-width: none; text-align: left; }
+@media (max-width: 47.99rem) {
+  .site-footer__row { grid-template-columns: 1fr; gap: 1.25rem; }
+}

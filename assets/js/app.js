@@ -69,8 +69,7 @@ async function renderHome() {
       ${paper.venue ? `<p class="home-paper__venue">${escape(paper.venue)}</p>` : ''}</div>
     </li>`;
   }).join('')}</ol></div></section>
-  <section class="content-section content-section--panel" id="latest-news"><div class="page-wrap"><div class="section-heading"><div><p class="eyebrow">${copy('实验室动态', 'News')}</p><h2>${copy('近期动态', 'Latest updates')}</h2></div></div><div class="news-list">${latestNews.map((item) => `<article class="news-item"><time datetime="${escape(item.date)}">${escape(item.date)}</time><div><h3>${escape(item.title)}</h3><p>${escape(item.summary)}</p></div></article>`).join('')}</div></div></section>
-  <section class="content-section join-cta" id="join-cta"><div class="page-wrap"><div class="join-cta__inner"><div><p class="eyebrow">${copy('加入我们', 'Join us')}</p><h2>${copy('把研究变成真实系统', 'Turn research into real systems')}</h2><p>${copy('欢迎对机器视觉、机器人和自主系统感兴趣的同学联系实验室。', 'Students interested in machine vision, robotics, and autonomous systems are welcome to get in touch.')}</p></div><a class="button" href="${rootPath()}htmls/join_${language()}.html">${copy('了解招募信息', 'Learn about opportunities')}</a></div></div></section>`;
+  <section class="content-section content-section--panel" id="latest-news"><div class="page-wrap"><div class="section-heading"><div><p class="eyebrow">${copy('实验室动态', 'News')}</p><h2>${copy('近期动态', 'Latest updates')}</h2></div></div><div class="news-list">${latestNews.map((item) => `<article class="news-item"><time datetime="${escape(item.date)}">${escape(item.date)}</time><div><h3>${escape(item.title)}</h3><p>${escape(item.summary)}</p></div></article>`).join('')}</div></div></section>`;
   const gallery = document.querySelector('.hero-gallery');
   const image = gallery.querySelector('img');
   const link = gallery.querySelector('[data-story]');
