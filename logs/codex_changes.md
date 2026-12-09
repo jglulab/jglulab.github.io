@@ -291,3 +291,7 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 
 ## 2026-12-09 移除教学和博客导航项
 按要求从主站中英文共享折叠菜单移除 teaching 和 blog。同步 academic-site/_data/i18n.yml、scripts/academic-migrate.py 的导航生成列表和 34 个发布 HTML。逐页解析导航，确认仅移除指定两个链接，语言切换及其他导航的目标和顺序一致，栏目页面保留。线上待验收。
+
+## 2026-12-09 恢复并发布 sjtu-red-lab
+
+修改 .github/workflows/deploy-pages.yml 和 scripts/assemble-pages.py，签出新分支并组装到同名子路径，纳入双语页面与链接检查。保留原有四站入口。 提交时线上发布待验证。
