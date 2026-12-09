@@ -94,3 +94,36 @@ AGENTS.md 从旧 COS 约定更新为独立仓库、清单映射与本地回退�
 GPT-6.2 Astra（max）只读评审建议加强首页图像、区分不同内容的阅读结构、完整展示海报并突出招募联系入口。assets/css/tokens.css 调整暖白色阶，桌面最大版心由 76rem 调到 78rem。assets/css/site-shell.css 将宽屏首屏的文字与图片比例由 47.5:52.5 改成 42:58，图库从 16:9 调到 3:2，适配团队合照；保留用户确认的左右切换条和手动循环。研究列表在桌面采用纵向图文行、项目图完整展示，论文与新闻采用左栏索引和右栏内容，成员页单独呈现负责人，招募优先展示联系信息。assets/js/app.js 清理重复分类和题录中的重复期刊，项目图片链接增加可访问名称，招募页调整内容次序。未修改科研数据。
 验证：既有 10 项测试通过，git diff --check 通过。Chrome 在 320/390/768/1440px 检查中英首页、研究、项目详情、成员、成果、招募六类页面，共 48 组，标题可见且无横向溢出；检查成果搜索及手机菜单。双语八图逐张加载、项目链接、手动前后回环、按钮位置与共享图故障回退通过。未验证 Safari、真机及用户主观偏好。提交时 Pages 发布待核验。
 复核追加：Astra 发现项目海报悬停缩放 1.03 倍会裁边。删除 assets/css/site-shell.css 的旧缩放与过渡，核对项目图保持 contain，git diff --check 通过。
+
+## 2026-12-09 重构 MIT 红白版视觉系统与工程基础
+
+目的：解决只读评审与实机量测发现的执行层缺陷。红白识别、五页信息架构和 JSON 数据驱动保持不变，改动集中在样式系统、影像处理、成果页导航与页面元信息。
+
+文件：
+- 删除 assets/css/site-shell.css（1097 行、357 规则块、107 个选择器被重复声明），拆为 assets/css/layout.css、components.css、pages.css，与既有 tokens.css、base.css 并列；每个选择器只出现一次。tokens.css 补 --paper/--rule/--sp-*/--t-*/--lh-* 与深色模式变量。
+- 排版统一到 --font-heading（Source Serif 4 + 思源宋体）与 --font-body（DM Sans + 思源黑体）。此前首页 h1 走衬线、其余四页走无衬线，属两套标题系统。
+- 首页 hero 由「右栏 3:2 contain 轮播」改为满幅影像 + 左侧压字渐变；轮播只保留五张挑战杯现场照（原先把三张项目海报也混入同一轮播），计数器为 01/05，前后按钮移出画面、放在基线条上。项目改在图版区展示。
+- 项目海报改为「图版」：固定 4:3 画框、米色衬底、编号、框下标题，三框等高且框内画面节奏一致（原为裸 contain，三张视觉重量不等）。
+- 成员头像改 4:5 固定裁切 + 默认灰度 + 悬停还原，替代原 height:210px + contain + saturate(.8)。
+- 成果页改为年份分组 + 左侧粘性年份轨道（含逐年篇数）+ URL 状态（?q=&year=&type=）+ 默认展开最近两年、其余折叠可展开；标题层级由 h1→h3 修正为 h1→h2→h3。
+- assets/js/app.js 重写渲染；assets/js/site-shell.js 重写页头页尾并新增 picture() 助手；项目详情改用静态页 htmls/project-<slug>_<lang>.html（保留 ?project= 兼容入口）。
+- 新增 scripts/build-images.py 与 scripts/subset-fonts.py，生成 assets/img/*.webp 派生图与字体子集，原图与完整字库保留为回退。
+- 17 张页面壳补 description、OG、theme-color、color-scheme、SVG favicon 与字体 preload。
+- data/{zh,en}/projects.json 清空已停用的腾讯云 COS 视频地址（三个均 404）；data/{zh,en}/join.json 补 process 三步。
+- tests/static-routes.test.mjs 的「featured projects 必须使用 COS 视频地址」断言改为「不得再出现 COS 地址」，并新增 WebP 派生图存在性断言。
+
+设计理由：保留红白；把标题统一为宋体以拉开与正文的层级；用满幅影像替代 letterbox 让首屏有分量；海报当图版对待，是因为海报本身是设计稿，裁切会破坏其内容；头像灰度是让 34 张来源、背景各异的照片组成一组的成本最低手段；成果页用年份轨道而非分页，是为了保留「一次看完」的能力又给出导航。
+
+修复：17 张页面壳重写后，htmls/project_en.html 的 body 仍写着 data-lang="zh"（<html lang="en"> 与 body 不一致），英文旧入口会渲染成中文。已改为 data-lang="en"，并加了一条全站 lang 一致性自检。
+
+验证：
+- 11 项单测通过（node --test tests/*.test.mjs）。
+- 35 项交互功能实机验证通过：19 张页面壳全部装配成功且中英语言匹配、手机菜单开合与 Esc、成果页检索/年份/类型筛选与 URL 同步（?q=slam、清空后不带 ?）、默认折叠 2 年与展开到 25 年、三处空状态、首页图版跳转、项目静态页双语链接与独立 title、首屏轮播前进/后退/回环（01→02→05）。
+- Chrome 实机 15 组页面（中英 × 首页/研究/成果/成员/加入/项目，1440 与 390 两档）：0 控制台错误、0 断链、0 图片解码失败、0 缺 alt、0 缺 width/height、0 标题层级跳级、0 横向溢出。
+- 响应式扫描 1920/1440/1280/1024/900/768/600/480/390/360/320 四类页面，无横向溢出。
+- 首页传输 7622 KB → 993 KB（图片 6156→376 KB，字体 1310→445 KB）；成果页 1508 KB → 643 KB；成员页 → 795 KB。
+- 成果页高度：桌面 48963→10828 px，移动 69684→17466 px。
+- 冷启动逐页测量 CLS 0～0.0016，LCP 60～412 ms（本地静态服务）。
+- 深色模式截图为深色底 + 提亮的红，文字对比通过目视与抽样。
+
+未验证：Safari、真机、线上 Pages 部署；字体子集覆盖依赖 scripts/subset-fonts.py 重跑（新增生僻字会回退到系统字体）；项目详情 outcomes/people/relatedPublications 仍为空，页面内容偏薄属数据侧待补。

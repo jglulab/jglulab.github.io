@@ -1,0 +1,514 @@
+/* ==========================================================================
+   components.css — buttons, figures, cards, lists, filters
+   ========================================================================== */
+
+/* ----------------------------------------------------------------- buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.35rem;
+  border: 1px solid var(--crimson);
+  background: transparent;
+  color: var(--crimson);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.24s var(--ease), color 0.24s var(--ease),
+    border-color 0.24s var(--ease), transform 0.24s var(--ease);
+}
+
+.btn:hover {
+  border-color: var(--crimson-deep);
+  background: var(--crimson-deep);
+  color: var(--on-crimson);
+}
+
+.btn--solid {
+  background: var(--crimson);
+  color: var(--on-crimson);
+}
+
+.btn--solid:hover {
+  border-color: var(--crimson-deep);
+  background: var(--crimson-deep);
+}
+
+.btn--quiet {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.btn--quiet:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.btn[aria-pressed="true"] {
+  border-color: var(--crimson);
+  background: var(--crimson);
+  color: var(--on-crimson);
+}
+
+.link-quiet {
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule-strong);
+  padding-bottom: 0.15rem;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.link-quiet:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+.text-link {
+  color: var(--crimson);
+  font-size: var(--t-small);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.12rem;
+}
+
+/* -------------------------------------------------------------- tag lists */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  color: var(--ink-soft);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.tags li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.tags li + li::before {
+  color: var(--crimson);
+  content: "/";
+}
+
+/* --------------------------------------------------- figure used as a plate
+   Posters are designed artefacts, so they are shown inside a deliberate mat
+   instead of being cropped. Every frame in a row is the same height. */
+.plate {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.plate__frame {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+  padding: clamp(0.75rem, 1.3vw, 1.25rem);
+  border: var(--hairline);
+  background: var(--paper-deep);
+  transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+
+.plate__frame img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%), 0 14px 30px -20px rgb(0 0 0 / 45%);
+  transition: transform 0.45s var(--ease);
+}
+
+.plate:hover .plate__frame {
+  border-color: var(--crimson);
+}
+
+.plate:hover .plate__frame img {
+  transform: scale(1.012);
+}
+
+.plate__no {
+  position: absolute;
+  top: -0.6rem;
+  left: clamp(0.75rem, 1.3vw, 1.25rem);
+  padding-inline: 0.5rem;
+  background: inherit;
+  color: var(--crimson);
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+.plate__title {
+  margin-top: var(--sp-3);
+  font-size: var(--t-h3);
+  line-height: 1.5;
+}
+
+.plate__title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.plate__title a:hover {
+  color: var(--crimson);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.plate__summary {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: var(--t-small);
+  line-height: 1.8;
+}
+
+.plate .tags {
+  margin-top: var(--sp-2);
+}
+
+/* ------------------------------------------------------------ face / people */
+.face {
+  min-width: 0;
+}
+
+.face__portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--paper-deep);
+}
+
+.face__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.45s var(--ease), transform 0.6s var(--ease);
+}
+
+.face:hover .face__portrait img,
+.face:focus-within .face__portrait img {
+  filter: grayscale(0) contrast(1);
+  transform: scale(1.02);
+}
+
+.face__name {
+  margin-top: var(--sp-2);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.face__role {
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: var(--t-small);
+  line-height: 1.65;
+}
+
+.face__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.face__links a {
+  color: var(--crimson);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.face__links a:hover {
+  border-bottom-color: currentColor;
+}
+
+/* --------------------------------------------------------- publication rows */
+.pub {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--sp-2) clamp(1rem, 2vw, 1.75rem);
+  padding-block: 1.15rem;
+  border-top: var(--hairline);
+}
+
+.pub:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.pub__year {
+  color: var(--crimson);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.pub__title {
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.pub__meta {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: var(--t-small);
+  line-height: 1.6;
+}
+
+.pub__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-top: 0.55rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pub__links a {
+  color: var(--crimson);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.08rem;
+}
+
+/* ------------------------------------------------------------- research row */
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
+  border-top: var(--hairline);
+}
+
+.entry:first-child {
+  border-top: 0;
+}
+
+.entry__media {
+  display: block;
+  border: var(--hairline);
+  background: var(--paper-deep);
+  padding: clamp(0.6rem, 1.1vw, 1rem);
+}
+
+.entry__media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.entry__title {
+  font-size: var(--t-h2);
+  line-height: 1.35;
+}
+
+.entry__title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.entry__title a:hover {
+  color: var(--crimson);
+}
+
+.entry__summary {
+  margin-top: var(--sp-2);
+  max-width: var(--measure);
+  color: var(--muted);
+  font-size: var(--t-small);
+  line-height: 1.85;
+}
+
+.entry .tags {
+  margin-top: var(--sp-3);
+}
+
+/* ------------------------------------------------------------------ filters */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--sp-3);
+  padding-block: var(--sp-4);
+}
+
+.filters__field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.filters__label {
+  color: var(--muted);
+  font-size: var(--t-meta);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.filters input,
+.filters select {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--t-small);
+}
+
+.filters input::placeholder {
+  color: var(--muted);
+}
+
+.filters__field--grow {
+  flex: 1 1 16rem;
+}
+
+.filters__field--year,
+.filters__field--type {
+  flex: 0 0 10rem;
+}
+
+.filter-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: var(--sp-3);
+}
+
+.filter-tags button {
+  min-height: 2.6rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+
+.filter-tags button:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+.filter-tags button[aria-pressed="true"] {
+  border-color: var(--crimson);
+  background: var(--crimson);
+  color: var(--on-crimson);
+}
+
+/* ------------------------------------------------------- count + empty state */
+.result-count {
+  color: var(--muted);
+  font-size: var(--t-small);
+  line-height: 1.7;
+}
+
+.empty {
+  padding-block: var(--sp-6);
+  color: var(--muted);
+  font-size: var(--t-small);
+  line-height: 1.8;
+}
+
+.empty strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------- news */
+.news {
+  display: grid;
+}
+
+.news__item {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--sp-2) var(--sp-4);
+  padding-block: 1.5rem;
+  border-top: var(--hairline);
+}
+
+.news__item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.news__item time {
+  color: var(--crimson);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.news__item h3 {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.news__item p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: var(--t-small);
+  line-height: 1.8;
+}
+
+/* ---------------------------------------------------------- stacked layout */
+.stack-list {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+@media (max-width: 48rem) {
+  .pub,
+  .news__item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-3);
+  }
+
+  .filters__field--year,
+  .filters__field--type {
+    flex: 1 1 8rem;
+  }
+}
