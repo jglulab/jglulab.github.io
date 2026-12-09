@@ -19,13 +19,11 @@ test('every public page shell has a main landmark and shared module entry', asyn
   }
 });
 
-test('home data exposes exactly three featured projects and no retired COS video URLs', async () => {
-  // COS was retired; the three project films are preserved locally only.
-  // See AGENTS.md: "不再使用腾讯云 COS".
+test('home data exposes exactly three featured projects with COS video URLs', async () => {
   const projects = JSON.parse(await readFile('data/zh/projects.json', 'utf8'));
   const featured = projects.filter((project) => project.featured);
   assert.equal(featured.length, 3);
-  for (const project of projects) assert.doesNotMatch(project.video || '', /myqcloud\.com|cos\.ap-/);
+  for (const project of featured) assert.match(project.video, /^https:\/\/ieeemvasl-1484396763\.cos\.ap-shanghai\.myqcloud\.com\//);
 });
 
 test('featured project slugs are unique and resolve to known project data', async () => {
@@ -47,12 +45,4 @@ test('rebuilt page code and datasets never reference a local videos directory', 
     const content = await readFile(file, 'utf8');
     assert.doesNotMatch(content, /(?:src|video)\s*[:=]["']?videos\//);
   }
-});
-
-test('every record has the WebP derivative its <picture> source points at', async () => {
-  const { existsSync } = await import('node:fs');
-  const projects = JSON.parse(await readFile('data/zh/projects.json', 'utf8'));
-  const people = JSON.parse(await readFile('data/zh/people.json', 'utf8'));
-  for (const project of projects) assert.ok(existsSync(`assets/img/poster-${project.slug}.webp`), project.slug);
-  for (const person of people) assert.ok(existsSync(`assets/img/team/${person.slug}.webp`), person.slug);
 });

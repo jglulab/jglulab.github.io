@@ -1,81 +1,21 @@
-/* ==========================================================================
-   tokens.css — the only file allowed to declare a raw colour or size
-   ========================================================================== */
-
 :root {
-  color-scheme: light;
-
-  /* --- brand ------------------------------------------------------------ */
-  --crimson: #a6192e;
-  --crimson-deep: #7f1022;
-  --crimson-tint: #f4e3e6;
-
-  /* --- neutrals --------------------------------------------------------- */
-  --ink: #1c1a19;
-  --ink-soft: #46423f;
-  --muted: #6b6560;
-  --paper: #f6f3ec;
-  --paper-deep: #ece7dc;
-  --surface: #fffefb;
-  --rule: #dbd5c9;
-  --rule-strong: #bdb5a6;
-  --on-crimson: #fff5f3;
-
-  /* --- type ------------------------------------------------------------- */
-  --font-heading: "Source Serif 4", "MVAS Serif", "Songti SC", "SimSun", serif;
-  --font-body: "DM Sans", "MVAS Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
-
-  --t-display: clamp(2.15rem, 3.9vw, 3.35rem);
-  --t-h1: clamp(1.85rem, 2.6vw, 2.5rem);
-  --t-h2: clamp(1.45rem, 2.05vw, 2rem);
-  --t-h3: clamp(1.0625rem, 1.25vw, 1.25rem);
-  --t-lead: clamp(0.9375rem, 1.05vw, 1.0625rem);
-  --t-body: 1rem;
-  --t-small: 0.875rem;
-  --t-meta: 0.75rem;
-
-  --lh-tight: 1.24;
-  --lh-heading: 1.34;
-  --lh-body: 1.8;
-  --tracking-caps: 0.16em;
-
-  /* --- space (8px rhythm) ----------------------------------------------- */
-  --sp-1: 0.5rem;
-  --sp-2: 0.75rem;
-  --sp-3: 1rem;
-  --sp-4: 1.5rem;
-  --sp-5: 2rem;
-  --sp-6: 3rem;
-  --sp-7: 4rem;
-  --sp-8: 6rem;
-
-  --gutter: clamp(1.25rem, 4.2vw, 4rem);
-  --max: 80rem;
-  --measure: 38em;
-
-  /* --- misc ------------------------------------------------------------- */
-  --ease: cubic-bezier(0.22, 0.61, 0.22, 1);
-  --sticky-offset: 5.5rem;
-}
-
-/* Dark theme keeps the same editorial structure and lifts the crimson so it
-   still clears 4.5:1 against the ink surface. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-
-    --crimson: #dc6478;
-    --crimson-deep: #b83f55;
-    --crimson-tint: #2f1a1f;
-
-    --ink: #f2ede7;
-    --ink-soft: #d3ccc4;
-    --muted: #a69e96;
-    --paper: #1a1817;
-    --paper-deep: #242120;
-    --surface: #131211;
-    --rule: #37322f;
-    --rule-strong: #4d4743;
-    --on-crimson: #1b1113;
-  }
+  --color-ink: #252525;
+  --color-surface: #ffffff;
+  --color-paper: #f7f5ef;
+  --color-panel: #ebe8df;
+  --color-text: #252525;
+  --color-muted: #66635f;
+  --color-accent: #a6192e;
+  --color-accent-strong: #7f1022;
+  --color-link: #8b1428;
+  --color-line: #d4d0c6;
+  --content-max: 78rem;
+  --font-body: "DM Sans", "MVAS Sans", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-heading: "Source Serif 4", "MVAS Serif", "Noto Serif CJK SC", "Songti SC", serif;
+  --page-gutter: clamp(1.25rem, 4vw, 4rem);
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
 }
