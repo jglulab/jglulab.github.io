@@ -311,3 +311,7 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 ## 2026-12-09 使用上海交大标准红
 - 按指定校色将 assets/mit.css 首页强调色从 #a72035 改为 #c8161e（RGB 200、22、30），导航复用该色，页脚采用同色系深红 #731017，以衬托白字。依据为上海交通大学视觉识别系统的标准色规范。
 - scripts/build-mit.mjs 与生成的 index.html、en/index.html 同步更新资源版本。Chrome 在 1440px 与 390px 宽度下分别验证两种语言的导航、标题和页脚计算样式，全部通过。未测实体手机。
+
+## 2026-12-09 修复首页左上角实验室标志
+- assets/mit.css 移除标志上的 brightness(0) invert(1) 滤镜。该滤镜把图案和底色同时变白；现在使用实验室 PNG 的原始颜色。scripts/build-mit.mjs、index.html 和 en/index.html 更新首页缓存版本。
+- Chrome 在 1440 和 390 像素宽度下，分别验证中英文首页顶部与滚动后的标志可见、图片解码成功、计算滤镜为 none。未测实体手机。

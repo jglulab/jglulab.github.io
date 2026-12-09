@@ -782,7 +782,6 @@ address {
 }
 .home .brand img {
   height: clamp(52px, 4.5vw, 86px);
-  filter: brightness(0) invert(1);
 }
 .home .brand > span {
   display: flex;
