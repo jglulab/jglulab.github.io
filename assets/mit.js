@@ -5,12 +5,6 @@ if (location.hostname === "jglulab.github.io") {
   const script = document.createElement("script");
   script.src = "/asset/shared.js";
   document.head.append(script);
-  for (const image of all(".slide img[data-photo]")) {
-    // Keep the bundled photo visible until its shared replacement is ready.
-    const shared = new Image();
-    shared.onload = () => { image.src = shared.src; };
-    shared.src = "/asset/日常新闻/2026挑战杯/网页/" + image.dataset.photo + ".webp";
-  }
 }
 const menu = one(".menu");
 const homepage = one(".home header");

@@ -315,3 +315,7 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 ## 2026-12-09 修复首页左上角实验室标志
 - assets/mit.css 移除标志上的 brightness(0) invert(1) 滤镜。该滤镜把图案和底色同时变白；现在使用实验室 PNG 的原始颜色。scripts/build-mit.mjs、index.html 和 en/index.html 更新首页缓存版本。
 - Chrome 在 1440 和 390 像素宽度下，分别验证中英文首页顶部与滚动后的标志可见、图片解码成功、计算滤镜为 none。未测实体手机。
+
+## 2026-12-09 首页轮播使用挑战杯两张原图
+- scripts/build-mit.mjs、index.html、en/index.html 将前两张 1280 像素宽 WebP 替换为 images/lab-group-original.jpg（4637×3478）与 images/champions-original.jpg（1875×1280）。assets/mit.js 移除旧 WebP 替换，使用原有共享清单；离线仍为原图。
+- 两份 JPG 已与本地原文件逐字节比较一致，构建、JS 语法及中英文路径检查通过。未测实体手机。

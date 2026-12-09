@@ -56,7 +56,7 @@ for (const lang of ["zh", "en"]) {
     const link = (k) =>
       `<a href="${base}${url(k)}"${section === k ? ' aria-current="page"' : ""}>${labels[k]}</a>`;
     const other = root + (en ? "" : "en/") + url(path);
-    const version = path ? "" : "?v=20261209-logo";
+    const version = path ? "" : "?v=20261209-originals";
     const homeNav = ["", "about", "team", "research", "publications", "news", "join"];
     const contact = t("联系我们", "Contact");
     const output = `<!doctype html>
@@ -98,8 +98,8 @@ ${path ? `<nav id="nav" aria-label="${t("主导航", "Main navigation")}">${main
 <p>${t("请将以下材料发送至", "Send the following to")} ${email(join.contact)}</p>
 <ul>${join.materials.map((v) => `<li>${v}</li>`).join("")}</ul>`;
   const slides = [
-    { title: t("实验室合照", "Lab Group Photo"), cover: "assets/cup-2026/4.webp", photo: "合照2" },
-    { title: t("擂主合影", "Challenge Cup Champions"), cover: "assets/cup-2026/0.webp", photo: "擂主合影" },
+    { title: t("实验室合照", "Lab Group Photo"), cover: "images/lab-group-original.jpg", photo: "合照2" },
+    { title: t("擂主合影", "Challenge Cup Champions"), cover: "images/champions-original.jpg", photo: "擂主合影" },
     ...projects,
   ];
   const projectURL = (p) => "BASE/projects/" + p.slug + "/";
