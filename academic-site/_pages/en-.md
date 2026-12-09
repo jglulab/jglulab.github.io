@@ -9,11 +9,6 @@ title: Home
 
 <h1 class="home-hero">Machine Vision and Autonomous Systems Laboratory</h1>
 <p class="home-hero-sub">Department of Automation, Shanghai Jiao Tong University</p>
-<div markdown="0" class="chip-container">
-<a class="chip" href="{{ '/en/projects/auto-sweeper/' | relative_url }}">Autonomous Road Sweeper</a>
-<a class="chip" href="{{ '/en/projects/bipedal-robot/' | relative_url }}">Autonomous Bipedal Locomotion</a>
-<a class="chip" href="{{ '/en/projects/marine-navigation/' | relative_url }}">Marine Autonomous Navigation</a>
-</div>
 
 Seeing, understanding, and acting in the physical world.
 
@@ -25,6 +20,12 @@ Seeing, understanding, and acting in the physical world.
 ## About the laboratory
 
 Seeing, understanding, and acting in the physical world.
+
+<div markdown="0" class="chip-container">
+<a class="chip" href="{{ '/en/projects/auto-sweeper/' | relative_url }}">Autonomous Road Sweeper</a>
+<a class="chip" href="{{ '/en/projects/bipedal-robot/' | relative_url }}">Autonomous Bipedal Locomotion</a>
+<a class="chip" href="{{ '/en/projects/marine-navigation/' | relative_url }}">Marine Autonomous Navigation</a>
+</div>
 
 <div markdown="0" class="callout callout-success">
 <div markdown="0" class="callout-title">

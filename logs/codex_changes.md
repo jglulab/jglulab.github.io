@@ -282,3 +282,6 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 ## 2026-12-08 招募信息移入关于实验室，轮播改为两侧控制
 - index.html、en/index.html、academic-site/_pages/{zh,en}-.md、scripts/academic-migrate.py 将完整招募块移至实验室介绍后，保留链接。assets/js/challenge-cup.js 及 academic-site 下同路径脚本以图片左右等高半透明按钮替代底部标题和计数，宽 44–64px，保留五图循环，避免占用图片下方空间。
 - 双语顺序和唯一性、脚本语法、差异检查通过。本地 Chromium 中文首页 390px 和 1280px 下验证按钮等高、前后切换及首张回绕至末张。英文交互、完整构建与线上部署未验证。
+
+## 2026-12-09 调整正式首页项目入口
+将中英文首页的三个项目链接整体移至“关于实验室”介绍段落与招募卡片之间。同步 index.html、en/index.html、academic-site/_pages 首页源文件、迁移清单和 scripts/academic-migrate.py。DOM 检查确认上下文、三个目标链接与顺序，生成器通过语法检查。线上待验收。
