@@ -56,7 +56,7 @@ for (const lang of ["zh", "en"]) {
     const link = (k) =>
       `<a href="${base}${url(k)}"${section === k ? ' aria-current="page"' : ""}>${labels[k]}</a>`;
     const other = root + (en ? "" : "en/") + url(path);
-    const version = "?v=20261209-navigation";
+    const version = section === "team" ? "?v=20261209-team-filters" : "?v=20261209-navigation";
     const primaryNav = ["", "about", "team", "research", "publications", "news", "join"];
     const contact = t("联系我们", "Contact");
     const output = `<!doctype html>
