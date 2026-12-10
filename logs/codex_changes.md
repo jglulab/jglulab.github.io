@@ -302,3 +302,6 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 
 ## 2026-12-10 通过 GitHub Actions 发布六个版本
 修改 .github/workflows/deploy-pages.yml、scripts/assemble-pages.py 和本日志。原五站流程新增 /mit/，按本地 mit 的提交 93f7b8f 取档，保留此前删除远端分支的决定。沿用原双语入口和站内链接检查。已核实该提交在远端 mit-new 历史内；部署及线上入口待 Actions 验证。
+
+## 2026-12-10 按要求恢复五站发布
+恢复 .github/workflows/deploy-pages.yml 和 scripts/assemble-pages.py 的原五站配置，移除临时加入的归档版 mit，保留其余五个正式入口。已与原五站配置对照；线上结果见对应 Actions 运行。
