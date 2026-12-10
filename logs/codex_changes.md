@@ -299,3 +299,6 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 ## 2026-12-09 恢复截图对应的 MIT 红白版
 
 修改 Pages 工作流和组装脚本，将第五站由 sjtu-red-lab 换为 mit-red-white-rebuild，按同名路径发布。 已核对截图对应文案，线上部署待验证。
+
+## 2026-12-10 通过 GitHub Actions 发布六个版本
+修改 .github/workflows/deploy-pages.yml、scripts/assemble-pages.py 和本日志。原五站流程新增 /mit/，按本地 mit 的提交 93f7b8f 取档，保留此前删除远端分支的决定。沿用原双语入口和站内链接检查。已核实该提交在远端 mit-new 历史内；部署及线上入口待 Actions 验证。

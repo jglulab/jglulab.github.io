@@ -1,4 +1,4 @@
-name: Deploy five sites
+name: Deploy six sites
 on:
   push:
     branches: [main]
@@ -27,6 +27,9 @@ jobs:
         with: {ref: spacelab-mvas, path: spacelab, persist-credentials: false}
       - uses: actions/checkout@v4
         with: {ref: mit-red-white-rebuild, path: mit-red-white-rebuild, persist-credentials: false}
+      # Archived mit branch, also present in the mit-new history.
+      - uses: actions/checkout@v4
+        with: {ref: 93f7b8f2e655bff22df8585c5b1bf675d8613979, path: mit, persist-credentials: false}
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.0'
