@@ -20,7 +20,7 @@ title: 研究项目
 </div>
 </div>
 <div markdown="0" class="research-card">
-<img src="{{ '/assets/legacy/images/map3D.jpeg' | relative_url }}" class="research-thumb" alt="" loading="lazy">
+<img src="{{ '/posters/bipedal_robot.png' | relative_url }}" class="research-thumb" alt="" loading="lazy">
 <div markdown="0" class="research-body">
 <h2 class="research-title">
 <a href="{{ '/projects/bipedal-robot/' | relative_url }}">双足机器人自主运动</a>

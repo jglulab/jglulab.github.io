@@ -305,3 +305,6 @@ posters/lu-elsevier-2025.png、index.html、en/index.html：新增双语首页�
 
 ## 2026-12-10 按要求恢复五站发布
 恢复 .github/workflows/deploy-pages.yml 和 scripts/assemble-pages.py 的原五站配置，移除临时加入的归档版 mit，保留其余五个正式入口。已与原五站配置对照；线上结果见对应 Actions 运行。
+
+## 2026-12-10 主站研究列表双足机器人卡片换图
+research/index.html、en/research/index.html 及 academic-site/_pages/zh-research.md、en-research.md 的对应卡片由 map3D.jpeg 改用 posters/bipedal_robot.png，对应项目素材。已核对中英文目标引用唯一，文件 SHA256 与素材库科研项目/双足机器人原图一致；线上验证见本次发布汇报。
